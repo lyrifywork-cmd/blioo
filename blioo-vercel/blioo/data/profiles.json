@@ -1,0 +1,32 @@
+{
+  "defaultProfile": "lyrify",
+  "profiles": {
+    "lyrify": {
+      "slug": "lyrify",
+      "name": "Lyrify Music",
+      "username": "@lyrifyofc",
+      "bio": "A trilha sonora do seu dia. 🎵",
+      "avatar": "/assets/images/avatar-lyrify.jpg",
+      "background": "/assets/images/bg-gradient.jpg",
+      "links": [
+        {
+          "id": "app",
+          "label": "Baixar o App Lyrify Music",
+          "subtitle": "Disponível no Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.lyrify.music",
+          "icon": "play",
+          "variant": "primary"
+        },
+        {
+          "id": "youtube-music",
+          "label": "YouTube Music",
+          "subtitle": "@lyrifyofc",
+          "url": "https://music.youtube.com/@lyrifyofc",
+          "icon": "music",
+          "variant": "glass"
+        }
+      ],
+      "footer": "© 2026 Lyrify Music"
+    }
+  }
+}
