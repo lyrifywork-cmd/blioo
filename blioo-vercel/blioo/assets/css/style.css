@@ -348,7 +348,9 @@ body {
   height: 40px;
   border-radius: 50%;
   background: rgb(255 255 255 / .08);
-  color: var(--mint);
+  background: var(--glass, rgb(255 255 255 / .08));
+  color: #c7f26b;
+  color: var(--mint, #c7f26b);
 }
 .share-icon svg { width: 20px; height: 20px; }
 .share-target:active { transform: scale(.96); background: rgb(127 227 194 / .14); }
