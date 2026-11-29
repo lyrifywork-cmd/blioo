@@ -268,7 +268,7 @@ body {
   height: 44px;
   border-radius: 12px;
   border: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--satin);
   color: var(--lime);
   cursor: pointer;
   transition: background .2s var(--ease), border-color .2s var(--ease), transform .18s var(--ease);
@@ -276,7 +276,7 @@ body {
 .btn-qr svg { width: 19px; height: 19px; }
 .btn-qr:active { transform: scale(.92); }
 @media (hover: hover) {
-  .btn-qr:hover { background: rgb(199 242 107 / .14); border-color: var(--lime); }
+  .btn-qr:hover { background: var(--haze); border-color: var(--lime); }
 }
 
 .profile-btn {
