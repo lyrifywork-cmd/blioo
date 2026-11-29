@@ -61,6 +61,11 @@
   const qrImage = document.getElementById("qr-image");
   const qrTitle = document.getElementById("qr-title");
   const qrCaption = document.getElementById("qr-caption");
+  const qrPresent = document.getElementById("qr-present");
+  const presentMode = document.getElementById("present-mode");
+  const presentExit = document.getElementById("present-exit");
+  const presentImage = document.getElementById("present-image");
+  const presentCaption = document.getElementById("present-caption");
   const shareInstall = document.getElementById("share-install");
   const pageRoot = document.querySelector(".stack");
   const gridWrap = document.querySelector(".share-grid-wrap");
@@ -211,8 +216,10 @@
   };
 
   let lastQrFocus = null;
+  let currentQrKind = "page";
   const openQr = (kind = "page") => {
     const data = qrData[kind] || qrData.page;
+    currentQrKind = qrData[kind] ? kind : "page";
     if (qrImage) {
       qrImage.src = data.src;
       qrImage.alt = data.alt;
@@ -242,7 +249,75 @@
     if (event.target === qrOverlay) closeQr();
   });
 
+  const enterPresent = (kind = "page") => {
+    const data = qrData[kind] || qrData.page;
+    if (presentImage) {
+      presentImage.src = data.src;
+      presentImage.alt = data.alt;
+    }
+    if (presentCaption) presentCaption.textContent = data.caption;
+    backdrop.hidden = true;
+    sheet.hidden = true;
+    qrOverlay.hidden = true;
+    pageRoot.inert = false;
+    pageRoot.removeAttribute("aria-hidden");
+    document.body.classList.add("presenting");
+    document.body.style.overflow = "hidden";
+    presentMode.hidden = false;
+    presentExit.focus();
+    track("present_open", { kind });
+  };
+
+  const exitPresent = () => {
+    presentMode.hidden = true;
+    document.body.classList.remove("presenting");
+    document.body.style.overflow = "";
+    history.replaceState(null, "", location.pathname);
+    shareBtn.focus();
+  };
+
+  presentExit.addEventListener("click", exitPresent);
+  qrPresent?.addEventListener("click", () => {
+    history.replaceState(null, "", `${location.pathname}?qr=1&dest=${currentQrKind}`);
+    enterPresent(currentQrKind);
+  });
+
+  const presentParams = new URLSearchParams(location.search);
+  if (presentParams.get("qr") === "1") {
+    enterPresent(presentParams.get("dest") || "page");
+  }
+
   document.addEventListener("keydown", (event) => {
+    if (!presentMode.hidden) {
+      if (event.key === "Escape") exitPresent();
+      return;
+    }
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const tag = event.target?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || event.target?.isContentEditable) return;
+    if (sheet.hidden && qrOverlay.hidden) {
+      const key = event.key.toLowerCase();
+      const index = "1234".indexOf(key);
+      const links = Array.from(document.querySelectorAll(".profile-btn"));
+      if (index >= 0) {
+        event.preventDefault();
+        links[index]?.click();
+        track("shortcut", { key });
+        return;
+      }
+      if (key === "c") {
+        event.preventDefault();
+        copyLink();
+        track("shortcut", { key });
+        return;
+      }
+      if (key === "q") {
+        event.preventDefault();
+        openQr("page");
+        track("shortcut", { key });
+        return;
+      }
+    }
     if (!qrOverlay.hidden) {
       if (event.key === "Escape") closeQr();
       if (event.key === "Tab") {
@@ -353,6 +428,10 @@
       ios: "instagram://user?username=lyrifyofc",
     },
     youtube: { android: null, ios: null },
+    whatsapp: {
+      android: "whatsapp://send?phone=5589988077363",
+      ios: "whatsapp://send?phone=5589988077363",
+    },
     tiktok: {
       android: "tiktok://user?unique_id=lyrifyofc",
       ios: "tiktok://user?unique_id=lyrifyofc",

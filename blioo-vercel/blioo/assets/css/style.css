@@ -448,6 +448,92 @@ body {
   }
 }
 
+/* ── Contato direto ── */
+.contact-nav {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 25;
+}
+.contact-fab {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--lime);
+  color: #18200f;
+  box-shadow: 0 8px 24px rgb(0 0 0 / .35);
+  transition: transform .18s var(--ease), box-shadow .2s var(--ease);
+}
+.contact-fab svg { width: 26px; height: 26px; }
+.contact-fab:active { transform: scale(.94); }
+@media (hover: hover) {
+  .contact-fab:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgb(0 0 0 / .42); }
+}
+
+/* ── Modo apresentação ── */
+.present-mode {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 18px;
+  padding: 24px;
+  background: var(--night);
+  animation: fadeIn .2s var(--ease) both;
+}
+.present-mode img {
+  width: min(64vmin, 520px);
+  height: auto;
+  padding: 14px;
+  border-radius: 20px;
+  background: #fff;
+}
+.present-mode p {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+.present-mode .spark { color: var(--lime); font-size: 2rem; }
+.present-exit {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
+  color: var(--text);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.qr-present {
+  margin-top: 12px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
+  color: var(--mint);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+body.presenting .stack,
+body.presenting .topbar,
+body.presenting .compact-header,
+body.presenting .sparkle-layer,
+body.presenting .contact-fab,
+body.presenting .contact-nav,
+body.presenting .share-backdrop,
+body.presenting .share-sheet,
+body.presenting .update-banner { display: none !important; }
+
 /* ── Toast ── */
 .toast {
   position: fixed;
