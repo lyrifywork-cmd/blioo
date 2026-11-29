@@ -54,7 +54,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/outfit-latin.woff2" crossorigin />
   <link rel="dns-prefetch" href="//play.google.com" />
   <link rel="dns-prefetch" href="//music.youtube.com" />
-  <link rel="stylesheet" href="assets/css/style.css?v=39" />
+  <link rel="stylesheet" href="assets/css/style.css?v=40" />
 
   <!-- ── Dados estruturados ── -->
   <script type="application/ld+json">
@@ -119,7 +119,10 @@
     <span class="sr-only" id="external-hint">Abre em nova aba</span>
 
     <div class="topbar" style="--i:0">
-      <span class="brand" aria-hidden="true"><span class="spark">✦</span> blioo</span>
+      <div class="brand">
+        <button class="spark-trigger" id="spark-trigger" type="button" aria-label="Surpresa com estrelinhas">✦</button>
+        <span>blioo</span>
+      </div>
       <button class="share" id="share" type="button" hidden aria-label="Compartilhar esta página">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>
       </button>
@@ -205,6 +208,8 @@
       </a>
     </footer>
   </main>
+
+  <div class="sparkle-layer" id="sparkle-layer" aria-hidden="true"></div>
 
   <div class="share-backdrop" id="share-backdrop" hidden></div>
   <section class="share-sheet" id="share-sheet" role="dialog" aria-modal="true" aria-labelledby="share-title" hidden>
@@ -303,6 +308,6 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script src="assets/js/app.js?v=39" defer></script>
+  <script src="assets/js/app.js?v=40" defer></script>
 </body>
 </html>

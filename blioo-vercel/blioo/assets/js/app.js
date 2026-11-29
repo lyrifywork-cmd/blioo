@@ -297,6 +297,47 @@
   const banner = document.getElementById("update-banner");
   const updateNow = document.getElementById("update-now");
   const updateDismiss = document.getElementById("update-dismiss");
+  // ── Easter egg do ✦ ──
+  const sparkTrigger = document.getElementById("spark-trigger");
+  const sparkleLayer = document.getElementById("sparkle-layer");
+  let lastSpark = 0;
+
+  sparkTrigger?.addEventListener("click", () => {
+    const now = Date.now();
+    if (now - lastSpark < 700) return;
+    lastSpark = now;
+    track("easter_egg", {});
+    try { navigator.vibrate?.(12); } catch { /* sem vibrate no navegador */ }
+
+    if (reduceMotion()) {
+      showToast("✦ para você!");
+      return;
+    }
+
+    const rect = sparkTrigger.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const rand = (min, max) => min + Math.random() * (max - min);
+
+    for (let i = 0; i < 16; i += 1) {
+      const star = document.createElement("span");
+      star.className = "sparkle";
+      star.textContent = i % 3 === 0 ? "✦" : "✧";
+      const angle = rand(0, Math.PI * 2);
+      const distance = rand(60, 160);
+      star.style.left = `${x}px`;
+      star.style.top = `${y}px`;
+      star.style.setProperty("--dx", `${(Math.cos(angle) * distance).toFixed(1)}px`);
+      star.style.setProperty("--dy", `${(Math.sin(angle) * distance).toFixed(1)}px`);
+      star.style.setProperty("--rot", `${rand(-180, 180).toFixed(1)}deg`);
+      star.style.setProperty("--dur", `${rand(700, 1100).toFixed(0)}ms`);
+      star.style.setProperty("--delay", `${rand(0, 120).toFixed(0)}ms`);
+      star.addEventListener("animationend", () => star.remove(), { once: true });
+      window.setTimeout(() => star.remove(), 1500);
+      sparkleLayer?.appendChild(star);
+    }
+  });
+
   let waitingWorker = null;
   let deferredPrompt = null;
 

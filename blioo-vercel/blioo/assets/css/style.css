@@ -155,12 +155,32 @@ body {
   margin-bottom: 28px;
 }
 .brand {
+  display: flex;
+  align-items: center;
   font-size: .75rem;
   font-weight: 800;
   letter-spacing: .14em;
   color: var(--muted);
 }
-.brand .spark { color: var(--lime); margin-right: 6px; }
+.spark-trigger {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: -8px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--lime);
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+  transition: transform .2s var(--ease), background .2s var(--ease);
+}
+.spark-trigger:active { transform: scale(.9); }
+@media (hover: hover) {
+  .spark-trigger:hover { background: rgb(199 242 107 / .14); }
+}
 
 .share {
   display: grid;
@@ -375,6 +395,35 @@ body {
 }
 .pill .spark { display: inline-block; color: var(--lime); transition: transform .2s var(--ease); }
 .pill:active { transform: scale(.97); color: var(--text); }
+
+/* ── Easter egg do ✦ ── */
+.sparkle-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sparkle {
+  position: absolute;
+  color: var(--lime);
+  font-size: 14px;
+  line-height: 1;
+  will-change: transform, opacity;
+  animation: sparkleFly var(--dur) var(--ease) var(--delay) both;
+}
+@keyframes sparkleFly {
+  from {
+    transform: translate(-50%, -50%) scale(.4) rotate(0deg);
+    opacity: 0;
+  }
+  15% { opacity: 1; }
+  to {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      scale(1) rotate(var(--rot));
+    opacity: 0;
+  }
+}
 
 /* ── Toast ── */
 .toast {
