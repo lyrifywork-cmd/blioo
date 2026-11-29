@@ -461,10 +461,10 @@ body {
   .stack {
     width: min(900px, 100%);
     display: grid;
-    grid-template-columns: minmax(220px, .9fr) minmax(300px, 1.1fr);
+    grid-template-columns: 1fr 1fr;
     grid-template-areas: "topbar actions" "avatar actions" "identity actions" "footer footer";
     align-items: center;
-    column-gap: 32px;
+    column-gap: 24px;
     row-gap: 4px;
   }
   .topbar {
@@ -476,13 +476,13 @@ body {
     margin: 0;
     grid-area: topbar;
   }
-  .avatar { grid-area: avatar; width: 64px; height: 64px; margin: 0; }
-  .identity { grid-area: identity; margin: 8px 0 0; text-align: left; }
-  .identity h1 { font-size: 1.25rem; }
-  .bio { margin: 6px 0 0; max-width: 42ch; }
-  .actions { grid-area: actions; gap: 8px; }
-  .profile-btn { min-height: 48px; padding: 6px 12px; }
-  .footer { grid-area: footer; margin-top: 10px; gap: 6px; }
+  .avatar { grid-area: avatar; width: 72px; height: 72px; margin: 0; }
+  .identity { grid-area: identity; align-self: center; margin: 8px 0 0; text-align: left; }
+  .identity h1 { font-size: 1.375rem; }
+  .bio { margin: 6px 0 0; max-width: 42ch; font-size: .8125rem; line-height: 1.45; }
+  .actions { grid-area: actions; gap: 10px; }
+  .profile-btn { min-height: 56px; padding: 8px 14px; }
+  .footer { grid-area: footer; margin-top: 12px; gap: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
