@@ -1,0 +1,34 @@
+# Lyrify Music™ — Blioo
+
+> Página oficial de links de Lyrify Music™ (@lyrifyofc). A trilha sonora do seu dia: aplicativo gratuito, Instagram, playlists no YouTube Music e TikTok. Página estática, sem login nem backend, disponível offline como PWA.
+
+URL canônica: https://blioo.vercel.app/@lyrify
+Idioma: pt-BR
+Plataforma: Blioo — https://blioo.vercel.app
+
+## Links oficiais
+
+- [Aplicativo no Google Play](https://play.google.com/store/apps/details?id=com.lyrify.music) — baixe o app Lyrify Music gratuitamente no Android.
+- [Instagram](https://www.instagram.com/lyrifyofc/) — novidades, letras, bastidores e publicações oficiais.
+- [YouTube Music — playlists](https://music.youtube.com/@lyrifyofc/playlists) — playlists oficiais do canal.
+- [TikTok](https://www.tiktok.com/@lyrifyofc) — clipes e vídeos curtos oficiais.
+- [WhatsApp](https://wa.me/5589988077363) — contato direto com o Lyrify Music.
+
+## Recursos
+
+- [QR da página](https://blioo.vercel.app/assets/images/qr-code.png) — QR para a URL canônica.
+- [QR do aplicativo](https://blioo.vercel.app/assets/images/qr-app.png) — QR para o link do Google Play.
+- [QR do Instagram](https://blioo.vercel.app/assets/images/qr-instagram.png) — QR para o perfil oficial.
+- [QR das playlists](https://blioo.vercel.app/assets/images/qr-youtube.png) — QR para as playlists no YouTube Music.
+- [QR do TikTok](https://blioo.vercel.app/assets/images/qr-tiktok.png) — QR para o perfil oficial.
+- [Prévia de compartilhamento](https://blioo.vercel.app/assets/images/og-image.png) — imagem Open Graph de 1200×630 exibida ao colar o link.
+- [Modo apresentação](https://blioo.vercel.app/@lyrify?qr=1) — QR em tela cheia. Use `&dest=app`, `&dest=instagram`, `&dest=youtube` ou `&dest=tiktok` para abrir um destino específico; os destinos alternam a cada 8 segundos e podem ser pausados.
+- [Manifesto PWA](https://blioo.vercel.app/manifest.webmanifest) — permite instalar a página como aplicativo.
+
+## Notas
+
+- Conteúdo estático: sem cadastro, backend, conteúdo dinâmico ou rastreadores de terceiros além das métricas agregadas da Vercel.
+- Service worker versionado mantém a página disponível offline após o primeiro acesso; atualizações aparecem em um aviso dentro da página.
+- Atalhos de teclado: `1` a `4` abrem os links na ordem acima, `C` copia a URL e `Q` abre o QR da página.
+- Contato direto: WhatsApp (89) 98807-7363.
+- Este arquivo segue a convenção llms.txt e descreve apenas o que existe na página. Não garante indexação por mecanismos de busca nem citação por modelos de IA.

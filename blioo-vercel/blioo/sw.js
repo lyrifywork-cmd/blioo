@@ -1,5 +1,5 @@
 // Gerado por scripts/generate-sw.py — nao editar manualmente.
-const CACHE = "blioo-cb92105c4e6f";
+const CACHE = "blioo-f03091ab1607";
 const PRECACHE = [
   "/",
   "/README.md",
@@ -22,6 +22,7 @@ const PRECACHE = [
   "/assets/js/app.js?v=49",
   "/data/profiles.json",
   "/favicon.ico",
+  "/llms.txt",
   "/manifest.webmanifest",
   "/profiles/lyrify.json",
   "/robots.txt",
