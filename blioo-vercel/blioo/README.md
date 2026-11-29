@@ -75,7 +75,7 @@ Não precisa duplicar HTML/CSS/JS.
 - Estrutura clássica de link-in-bio: avatar circular centralizado, nome, @handle, bio e pilha de botões largos.
 - Fundo acetinado `#24302a → #101312 → #0b0d0c` com acento verde-lima `#c7f26b`.
 - Botões de 56px com ícone à esquerda e seta à direita; primário em verde-lima, secundário translúcido.
-- Tipografia: Manrope em todos os pesos, com tracking negativo no nome.
+- Tipografia: Outfit em todos os pesos, com tracking negativo no nome.
 - Acessibilidade: contraste AA, foco visível em verde-lima, alvos >= 48px, `aria-live` no toast e `prefers-reduced-motion` respeitado.
 - Favicon, ícones PWA 192/512 e OG image estática (1200×630) locais — sem CDN nem backend.
 - UX mobile: textos entre 12 e 24px, alvos de toque de 48px, contraste secundário >= 7,5:1, feedback de pressão e `safe-area` respeitada.

@@ -1,9 +1,9 @@
 @font-face {
-  font-family: "Manrope";
+  font-family: "Outfit";
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
-  src: url("/assets/fonts/manrope-latin.woff2") format("woff2");
+  src: url("/assets/fonts/outfit-latin.woff2") format("woff2");
   size-adjust: 100%;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -46,7 +46,7 @@ body {
     max(20px, env(safe-area-inset-left));
   background: radial-gradient(70% 45% at 50% 0%, var(--haze) 0%, var(--satin) 62%, var(--night) 100%);
   color: var(--text);
-  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 1rem;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -303,16 +303,6 @@ body {
   opacity: 0;
   pointer-events: none;
   transition: transform .25s var(--ease), opacity .25s var(--ease);
-}
-.compact-header::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 2px;
-  width: var(--progress, 0%);
-  background: var(--lime);
-  transition: width .12s linear;
 }
 .compact-header.visible { transform: none; opacity: 1; pointer-events: auto; }
 .compact-header img {
