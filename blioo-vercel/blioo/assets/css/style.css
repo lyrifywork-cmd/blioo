@@ -458,11 +458,17 @@ body {
   gap: 12px;
   margin-bottom: 16px;
 }
+.share-titles { flex: 1; }
 .share-head h2 {
-  flex: 1;
   font-size: 1.125rem;
   font-weight: 800;
   letter-spacing: -.03em;
+}
+.share-titles p {
+  margin-top: 2px;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 .share-install {
   min-height: 44px;
@@ -516,33 +522,37 @@ body {
   white-space: nowrap;
 }
 
-.share-grid-wrap { position: relative; }
-.share-grid-wrap::after {
-  content: "›";
-  position: absolute;
-  top: 50%;
-  right: 0;
-  width: 28px;
-  height: 56px;
-  translate: 0 -50%;
+.share-actions {
   display: grid;
-  place-items: center;
-  background: linear-gradient(to right, transparent, var(--satin) 45%);
-  color: var(--lime);
-  font-size: 24px;
-  font-weight: 700;
-  pointer-events: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
 }
-.share-grid-wrap.at-end::after { display: none; }
+.share-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1px solid rgb(199 242 107 / .42);
+  background: rgb(127 227 194 / .10);
+  color: var(--text);
+  font: inherit;
+  font-size: .8125rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .18s var(--ease), border-color .18s var(--ease), transform .15s var(--ease);
+}
+.share-action svg { width: 20px; height: 20px; flex: none; color: var(--mint); }
+.share-action:active { transform: scale(.97); }
 
 .share-grid {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding-bottom: 4px;
 }
-.share-grid::-webkit-scrollbar { display: none; }
 
 .share-target {
   flex: 0 0 auto;
@@ -551,8 +561,9 @@ body {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  width: 76px;
-  min-height: 72px;
+  width: auto;
+  min-width: 0;
+  min-height: 68px;
   padding: 8px 4px;
   border-radius: 14px;
   border: 1px solid var(--glass-line);
@@ -637,6 +648,12 @@ body {
   .profile-btn .label span { font-size: .75rem; }
   .footer { margin-top: 12px; gap: 6px; }
   .footer small { font-size: .75rem; }
+  .share-actions { gap: 8px; margin-bottom: 10px; }
+  .share-action { min-height: 48px; }
+  .share-grid { gap: 6px; }
+  .share-target { min-height: 58px; }
+  .share-card { padding: 8px; margin-bottom: 10px; }
+  .share-head { margin-bottom: 10px; }
 }
 
 /* ── Telas grandes: topo fora da coluna, na largura da janela ── */

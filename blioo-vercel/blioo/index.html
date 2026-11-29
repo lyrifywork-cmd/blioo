@@ -54,7 +54,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/outfit-latin.woff2" crossorigin />
   <link rel="dns-prefetch" href="//play.google.com" />
   <link rel="dns-prefetch" href="//music.youtube.com" />
-  <link rel="stylesheet" href="assets/css/style.css?v=36" />
+  <link rel="stylesheet" href="assets/css/style.css?v=37" />
 
   <!-- ── Dados estruturados ── -->
   <script type="application/ld+json">
@@ -200,7 +200,10 @@
   <section class="share-sheet" id="share-sheet" role="dialog" aria-modal="true" aria-labelledby="share-title" hidden>
     <div class="share-handle" aria-hidden="true"></div>
     <div class="share-head">
-      <h2 id="share-title">Compartilhar</h2>
+      <div class="share-titles">
+        <h2 id="share-title">Compartilhar</h2>
+        <p>Escolha onde compartilhar</p>
+      </div>
       <button class="share-install" id="share-install" type="button" hidden>Instalar app</button>
       <button class="share-close" id="share-close" type="button" aria-label="Fechar compartilhamento">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
@@ -215,12 +218,19 @@
       </span>
     </div>
 
-    <div class="share-grid-wrap">
-    <div class="share-grid" role="group" aria-label="Destinos de compartilhamento">
-      <button class="share-target" type="button" data-share="copiar" aria-label="Copiar link">
-        <span class="share-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#c7f26b" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 .5l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7-.5l-2 2a5 5 0 0 0 7 7l1-1"/></svg></span>
-        <span>Copiar</span>
+    <div class="share-actions">
+      <button class="share-action" type="button" data-share="copiar" aria-label="Copiar link da página">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .5l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7-.5l-2 2a5 5 0 0 0 7 7l1-1"/></svg>
+        <span>Copiar link</span>
       </button>
+      <button class="share-action" type="button" data-share="qr" aria-label="Mostrar QR Code da página">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 19h2v2h-2z"/></svg>
+        <span>Ver QR</span>
+      </button>
+    </div>
+
+    <div class="share-grid-wrap">
+    <div class="share-grid" role="group" aria-label="Redes sociais para compartilhar">
       <a class="share-target" data-share="x" href="#" target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no X (abre em nova aba)">
         <span class="share-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#c7f26b"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.3 22H3.2l7.3-8.3L2 2h6.4l4.5 5.9L18.9 2Zm-1.1 18h1.7L7.5 3.9H5.7L17.8 20Z"/></svg></span>
         <span>X</span>
@@ -249,10 +259,6 @@
         <span class="share-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#c7f26b" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
         <span>E-mail</span>
       </a>
-      <button class="share-target" type="button" data-share="qr" aria-label="Mostrar QR Code da página">
-        <span class="share-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#c7f26b" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 19h2v2h-2z"/></svg></span>
-        <span>QR</span>
-      </button>
       <button class="share-target" type="button" data-share="mais" aria-label="Mais opções de compartilhamento">
         <span class="share-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#c7f26b" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg></span>
         <span>Mais</span>
@@ -287,6 +293,6 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script src="assets/js/app.js?v=36" defer></script>
+  <script src="assets/js/app.js?v=37" defer></script>
 </body>
 </html>

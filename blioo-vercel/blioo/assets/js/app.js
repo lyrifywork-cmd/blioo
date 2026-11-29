@@ -36,7 +36,7 @@
         input.remove();
         if (!copied) throw new Error("execCommand copy failed");
       }
-      showToast("Link copiado!");
+      showToast("Link do Lyrify copiado!");
     } catch {
       showToast("Não foi possível copiar o link");
     }
@@ -87,6 +87,9 @@
     backdrop.hidden = false;
     sheet.hidden = false;
     document.body.style.overflow = "hidden";
+    Array.from(sheet.querySelectorAll(".share-action, .share-target")).forEach((el, i) => {
+      el.setAttribute("tabindex", i === 0 ? "0" : "-1");
+    });
     closeBtn.focus();
     pageRoot.inert = true;
     pageRoot.setAttribute("aria-hidden", "true");
@@ -157,6 +160,17 @@
       closeShare();
       return;
     }
+    const destinations = Array.from(sheet.querySelectorAll(".share-action, .share-target"));
+    if (["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(event.key)) {
+      const index = destinations.indexOf(document.activeElement);
+      if (index < 0) return;
+      const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1;
+      const next = (index + step + destinations.length) % destinations.length;
+      event.preventDefault();
+      destinations.forEach((el, i) => el.setAttribute("tabindex", i === next ? "0" : "-1"));
+      destinations[next].focus();
+      return;
+    }
     if (event.key !== "Tab") return;
     const items = focusables();
     if (!items.length) return;
@@ -189,6 +203,10 @@
     target.addEventListener("click", (event) => {
       const name = target.getAttribute("data-share");
       track("share", { target: name });
+      if (!["copiar", "qr", "mais"].includes(name)) {
+        const label = target.querySelector("span:last-child")?.textContent?.trim();
+        if (label) showToast(`Abrindo ${label}…`);
+      }
       if (name === "copiar") {
         event.preventDefault();
         copyLink();
@@ -238,6 +256,17 @@
   const dismiss = () => {
     try { localStorage.setItem("blioo-install-dismissed", "1"); } catch { /* modo privado */ }
   };
+  const wasInstalled = () => {
+    try { return localStorage.getItem("blioo-installed") === "1"; } catch { return false; }
+  };
+  if (wasInstalled()) shareInstall.hidden = true;
+  window.addEventListener("appinstalled", () => {
+    try { localStorage.setItem("blioo-installed", "1"); } catch { /* modo privado */ }
+    shareInstall.textContent = "App instalado";
+    shareInstall.hidden = false;
+    window.setTimeout(() => { shareInstall.hidden = true; }, 1800);
+  });
+
   const isIOS =
     /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
