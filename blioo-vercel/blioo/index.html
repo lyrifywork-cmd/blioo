@@ -54,7 +54,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/outfit-latin.woff2" crossorigin />
   <link rel="dns-prefetch" href="//play.google.com" />
   <link rel="dns-prefetch" href="//music.youtube.com" />
-  <link rel="stylesheet" href="assets/css/style.css?v=37" />
+  <link rel="stylesheet" href="assets/css/style.css?v=38" />
 
   <!-- ── Dados estruturados ── -->
   <script type="application/ld+json">
@@ -100,6 +100,13 @@
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient__glow ambient__glow--1"></span>
+    <span class="ambient__glow ambient__glow--2"></span>
+    <span class="ambient__glow ambient__glow--3"></span>
+    <span class="ambient__grain"></span>
+  </div>
+
   <header class="compact-header" id="compact-header" aria-hidden="true" inert>
     <img src="assets/images/avatar-lyrify.jpg" alt="" width="32" height="32" />
     <span>Lyrify Music™</span>
@@ -111,26 +118,29 @@
   <main class="stack" id="conteudo">
     <span class="sr-only" id="external-hint">Abre em nova aba</span>
 
-    <div class="topbar">
+    <div class="topbar" style="--i:0">
       <span class="brand" aria-hidden="true"><span class="spark">✦</span> blioo</span>
       <button class="share" id="share" type="button" hidden aria-label="Compartilhar esta página">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>
       </button>
     </div>
 
-    <img class="avatar" src="assets/images/avatar-lyrify.jpg"
-         alt="Logo do Lyrify Music"
-         width="88" height="88"
-         loading="eager" fetchpriority="high" decoding="async" />
+    <div class="avatar-frame" style="--i:1">
+      <span class="avatar-glow" aria-hidden="true"></span>
+      <img class="avatar" src="assets/images/avatar-lyrify.jpg"
+           alt="Logo do Lyrify Music"
+           width="88" height="88"
+           loading="eager" fetchpriority="high" decoding="async" />
+    </div>
 
-    <header class="identity">
+    <header class="identity" style="--i:2">
       <h1>Lyrify Music™</h1>
       <p class="handle">@lyrifyofc</p>
       <p class="bio">A trilha sonora do seu dia. 🎵<br />Descubra músicas, letras e muito mais.<br />↓ Baixe o app gratuitamente.</p>
     </header>
 
     <nav class="actions" aria-label="Links oficiais do Lyrify Music">
-      <a class="profile-btn profile-btn--primary" style="--i:0"
+      <a class="profile-btn profile-btn--primary" style="--i:3"
          href="https://play.google.com/store/apps/details?id=com.lyrify.music"
          target="_blank" rel="noopener noreferrer"
          aria-label="Baixar o App Lyrify Music no Google Play (abre em nova aba)">
@@ -144,7 +154,7 @@
         <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
       </a>
 
-      <a class="profile-btn" style="--i:1"
+      <a class="profile-btn" style="--i:4"
          href="https://www.instagram.com/lyrifyofc/"
          target="_blank" rel="noopener noreferrer"
          aria-label="Seguir Lyrify Music no Instagram (abre em nova aba)">
@@ -158,7 +168,7 @@
         <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
       </a>
 
-      <a class="profile-btn" style="--i:2"
+      <a class="profile-btn" style="--i:5"
          href="https://music.youtube.com/@lyrifyofc/playlists"
          target="_blank" rel="noopener noreferrer"
          aria-label="Ver as playlists do Lyrify Music no YouTube Music (abre em nova aba)">
@@ -172,7 +182,7 @@
         <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
       </a>
 
-      <a class="profile-btn" style="--i:3"
+      <a class="profile-btn" style="--i:6"
          href="https://www.tiktok.com/@lyrifyofc"
          target="_blank" rel="noopener noreferrer"
          aria-label="Abrir o TikTok do Lyrify Music (abre em nova aba)">
@@ -187,7 +197,7 @@
       </a>
     </nav>
 
-    <footer class="footer">
+    <footer class="footer" style="--i:7">
       <small>© <span id="year">2026</span> Lyrify Music</small>
       <a class="pill" href="https://blioo.vercel.app" target="_blank" rel="noopener noreferrer"
          aria-label="Feito com Blioo (abre em nova aba)">
@@ -293,6 +303,6 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script src="assets/js/app.js?v=37" defer></script>
+  <script src="assets/js/app.js?v=38" defer></script>
 </body>
 </html>

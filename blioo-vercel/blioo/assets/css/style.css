@@ -88,7 +88,57 @@ body {
 }
 .skip-link:focus { top: 12px; }
 
-.stack { position: relative; width: min(420px, 100%); }
+/* ── Fundo ambiente ── */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ambient__glow {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: .28;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+.ambient__glow--1 {
+  top: -32vmax;
+  left: -18vmax;
+  background: radial-gradient(circle, rgb(199 242 107 / .55), transparent 68%);
+}
+.ambient__glow--2 {
+  right: -28vmax;
+  bottom: -26vmax;
+  background: radial-gradient(circle, rgb(127 227 194 / .42), transparent 68%);
+  animation-delay: -9s;
+  animation-duration: 32s;
+}
+.ambient__glow--3 {
+  top: 38%;
+  left: 38%;
+  width: 46vmax;
+  height: 46vmax;
+  background: radial-gradient(circle, rgb(36 48 42 / .85), transparent 70%);
+  animation-delay: -17s;
+  animation-duration: 38s;
+}
+.ambient__grain {
+  position: absolute;
+  inset: -50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  opacity: .05;
+  mix-blend-mode: soft-light;
+}
+@keyframes drift {
+  from { transform: translate3d(-3%, -2%, 0) scale(1); }
+  to   { transform: translate3d(4%, 3%, 0) scale(1.12); }
+}
+
+.stack { position: relative; z-index: 1; width: min(420px, 100%); }
 
 /* ── Topo ── */
 .topbar {
@@ -128,11 +178,31 @@ body {
 .share:active { transform: scale(.94); background: rgb(199 242 107 / .18); }
 
 /* ── Identidade ── */
+.avatar-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: fit-content;
+  margin: 0 auto 20px;
+}
+.avatar-glow {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(199 242 107 / .30), transparent 70%);
+  filter: blur(14px);
+  animation: breathe 6s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  from { opacity: .55; transform: scale(.94); }
+  to   { opacity: 1; transform: scale(1.06); }
+}
 .avatar {
+  position: relative;
   display: block;
   width: 88px;
   height: 88px;
-  margin: 0 auto 20px;
+  margin: 0;
   border-radius: 50%;
   border: 2px solid rgb(255 255 255 / .33);
   object-fit: cover;
@@ -141,10 +211,17 @@ body {
 
 .identity { text-align: center; margin-bottom: 32px; }
 .identity h1 {
-  font-size: 1.5rem;
+  font-size: clamp(1.875rem, 8vw, 2.5rem);
   font-weight: 800;
-  letter-spacing: -.04em;
-  line-height: 1.2;
+  letter-spacing: -.055em;
+  line-height: 1.05;
+  background: linear-gradient(100deg, var(--text) 8%, var(--lime) 55%, #eaffc2 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@supports not (background-clip: text) {
+  .identity h1 { color: var(--text); }
 }
 .handle { margin-top: 10px; font-size: .8125rem; font-weight: 700; color: var(--muted); }
 .bio {
@@ -160,6 +237,8 @@ body {
 .actions { display: flex; flex-direction: column; gap: 14px; }
 
 .profile-btn {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -174,6 +253,7 @@ body {
   touch-action: manipulation;
   transition: background .2s var(--ease), border-color .2s var(--ease), transform .15s var(--ease);
 }
+.profile-btn > * { position: relative; z-index: 1; }
 .profile-btn .tile {
   display: grid;
   place-items: center;
@@ -215,6 +295,21 @@ body {
 .profile-btn--primary:active { background: #b9e85d; }
 
 @media (hover: hover) {
+  .profile-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgb(199 242 107 / .18), transparent 65%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s var(--ease);
+  }
+  .profile-btn--primary::after {
+    background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .30), transparent 65%);
+  }
+  .profile-btn:hover::after { opacity: 1; }
   .profile-btn:hover {
     background: rgb(255 255 255 / .11);
     border-color: rgb(199 242 107 / .35);
@@ -616,19 +711,36 @@ body {
 }
 
 /* ── Entrada escalonada ── */
+@keyframes rise {
+  from { opacity: 0; translate: 0 12px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+@keyframes vtIn {
+  from { opacity: 0; transform: scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes vtOut {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: scale(.98); }
+}
 @media (prefers-reduced-motion: no-preference) {
-  /* Sem translate na coluna: isso criaria containing block e quebraria o topo fixo no desktop. */
-  .stack { animation: fade .5s var(--ease) both; }
-  .profile-btn { animation: rise .5s var(--ease) both; animation-delay: calc(120ms + var(--i, 0) * 80ms); }
-  @keyframes fade {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  @keyframes rise {
-    from { opacity: 0; translate: 0 12px; }
-    to { opacity: 1; translate: 0 0; }
+  /* Sem transform na coluna: isso criaria containing block e quebraria o topo fixo no desktop. */
+  .topbar, .avatar-frame, .identity, .profile-btn, .footer {
+    animation: rise .55s var(--ease) both;
+    animation-delay: calc(80ms + var(--i, 0) * 70ms);
   }
 }
+.share-sheet { view-transition-name: share-panel; }
+.share-backdrop { view-transition-name: share-backdrop; }
+.qr-overlay { view-transition-name: qr-panel; }
+::view-transition-old(share-panel),
+::view-transition-old(share-backdrop),
+::view-transition-old(qr-panel) { animation: vtOut .16s var(--ease) both; }
+::view-transition-new(share-panel),
+::view-transition-new(share-backdrop),
+::view-transition-new(qr-panel) { animation: vtIn .22s var(--ease) both; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: .2s; }
 
 /* ── Telas baixas: comprimir o vertical sem perder os alvos ── */
 @media (max-height: 720px) {
@@ -636,9 +748,10 @@ body {
     padding-top: max(76px, calc(32px + env(safe-area-inset-top)));
     padding-bottom: max(8px, env(safe-area-inset-bottom));
   }
-  .avatar { width: 56px; height: 56px; margin-bottom: 8px; }
+  .avatar-frame { width: 56px; height: 56px; margin-bottom: 8px; }
+  .avatar { width: 56px; height: 56px; }
   .identity { margin-bottom: 12px; }
-  .identity h1 { font-size: 1.25rem; }
+  .identity h1 { font-size: 1.5rem; }
   .handle { margin-top: 2px; }
   .bio { margin-top: 6px; font-size: .75rem; line-height: 1.35; }
   .actions { gap: 6px; }
@@ -690,9 +803,10 @@ body {
     margin: 0;
     grid-area: topbar;
   }
-  .avatar { grid-area: avatar; width: 72px; height: 72px; margin: 0; }
+  .avatar-frame { grid-area: avatar; width: 72px; height: 72px; margin: 0; }
+  .avatar { width: 72px; height: 72px; }
   .identity { grid-area: identity; align-self: center; margin: 8px 0 0; text-align: left; }
-  .identity h1 { font-size: 1.375rem; }
+  .identity h1 { font-size: 1.75rem; }
   .bio { margin: 6px 0 0; max-width: 42ch; font-size: .8125rem; line-height: 1.45; }
   .actions { grid-area: actions; gap: 10px; }
   .profile-btn { min-height: 56px; padding: 8px 14px; }
@@ -701,6 +815,10 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  ::view-transition-old(share-panel), ::view-transition-new(share-panel),
+  ::view-transition-old(share-backdrop), ::view-transition-new(share-backdrop),
+  ::view-transition-old(qr-panel), ::view-transition-new(qr-panel),
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 }
 
 /* Alto contraste do Windows: preservar bordas e ícones */

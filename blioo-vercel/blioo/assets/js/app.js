@@ -73,6 +73,15 @@
   const focusables = () =>
     Array.from(sheet.querySelectorAll('a[href], button:not([disabled])'));
 
+  const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const transitionDOM = (mutate) => {
+    if (document.startViewTransition && !reduceMotion()) {
+      document.startViewTransition(mutate);
+    } else {
+      mutate();
+    }
+  };
+
   function syncCompact() {
     const y = window.scrollY || document.documentElement.scrollTop || 0;
     const scrolled = y > 24 && sheet.hidden;
@@ -84,33 +93,37 @@
 
   const openShare = () => {
     lastFocused = document.activeElement;
-    backdrop.hidden = false;
-    sheet.hidden = false;
-    document.body.style.overflow = "hidden";
-    Array.from(sheet.querySelectorAll(".share-action, .share-target")).forEach((el, i) => {
-      el.setAttribute("tabindex", i === 0 ? "0" : "-1");
+    transitionDOM(() => {
+      backdrop.hidden = false;
+      sheet.hidden = false;
+      document.body.style.overflow = "hidden";
+      Array.from(sheet.querySelectorAll(".share-action, .share-target")).forEach((el, i) => {
+        el.setAttribute("tabindex", i === 0 ? "0" : "-1");
+      });
+      closeBtn.focus();
+      pageRoot.inert = true;
+      pageRoot.setAttribute("aria-hidden", "true");
+      syncCompact();
+      updateGridHint();
+      track("share_open", {});
     });
-    closeBtn.focus();
-    pageRoot.inert = true;
-    pageRoot.setAttribute("aria-hidden", "true");
-    syncCompact();
-    updateGridHint();
-    track("share_open", {});
   };
 
   const closeShare = () => {
-    if (sheet.contains(document.activeElement)) document.activeElement.blur();
-    backdrop.hidden = true;
-    sheet.hidden = true;
-    document.body.style.overflow = "";
-    pageRoot.removeAttribute("aria-hidden");
-    pageRoot.inert = false;
-    syncCompact();
-    const target =
-      lastFocused && lastFocused !== document.body && lastFocused.isConnected
-        ? lastFocused
-        : shareBtn;
-    target.focus();
+    transitionDOM(() => {
+      if (sheet.contains(document.activeElement)) document.activeElement.blur();
+      backdrop.hidden = true;
+      sheet.hidden = true;
+      document.body.style.overflow = "";
+      pageRoot.removeAttribute("aria-hidden");
+      pageRoot.inert = false;
+      syncCompact();
+      const target =
+        lastFocused && lastFocused !== document.body && lastFocused.isConnected
+          ? lastFocused
+          : shareBtn;
+      target.focus();
+    });
   };
 
   shareBtn.hidden = false; // só aparece com JS; página funciona 100% sem JS
@@ -126,20 +139,54 @@
   window.addEventListener("scroll", syncCompact, { passive: true });
   syncCompact();
 
+  if (matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".profile-btn").forEach((btn) => {
+      let frame = 0;
+      let pending = null;
+      btn.addEventListener(
+        "pointermove",
+        (event) => {
+          const rect = btn.getBoundingClientRect();
+          pending = {
+            x: ((event.clientX - rect.left) / rect.width) * 100,
+            y: ((event.clientY - rect.top) / rect.height) * 100,
+          };
+          if (frame) return;
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            if (!pending) return;
+            btn.style.setProperty("--mx", `${pending.x.toFixed(1)}%`);
+            btn.style.setProperty("--my", `${pending.y.toFixed(1)}%`);
+            pending = null;
+          });
+        },
+        { passive: true }
+      );
+      btn.addEventListener("pointerleave", () => {
+        btn.style.removeProperty("--mx");
+        btn.style.removeProperty("--my");
+      });
+    });
+  }
+
   grid?.addEventListener("scroll", updateGridHint);
 
   let lastQrFocus = null;
   const openQr = () => {
     lastQrFocus = document.activeElement;
-    qrOverlay.hidden = false;
-    qrClose.focus();
-    document.body.style.overflow = "hidden";
-    track("share", { target: "qr" });
+    transitionDOM(() => {
+      qrOverlay.hidden = false;
+      qrClose.focus();
+      document.body.style.overflow = "hidden";
+      track("share", { target: "qr" });
+    });
   };
   const closeQr = () => {
-    qrOverlay.hidden = true;
-    document.body.style.overflow = sheet.hidden ? "" : "hidden";
-    if (lastQrFocus && typeof lastQrFocus.focus === "function") lastQrFocus.focus();
+    transitionDOM(() => {
+      qrOverlay.hidden = true;
+      document.body.style.overflow = sheet.hidden ? "" : "hidden";
+      if (lastQrFocus && typeof lastQrFocus.focus === "function") lastQrFocus.focus();
+    });
   };
   qrClose.addEventListener("click", closeQr);
   qrOverlay.addEventListener("click", (event) => {
