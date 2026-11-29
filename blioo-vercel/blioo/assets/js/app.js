@@ -20,6 +20,28 @@
     timer = setTimeout(() => toast.classList.remove("show"), 2400);
   };
 
+  const burstSparkles = (x, y, count = 12) => {
+    if (reduceMotion() || !sparkleLayer) return;
+    const rand = (min, max) => min + Math.random() * (max - min);
+    for (let i = 0; i < count; i += 1) {
+      const star = document.createElement("span");
+      star.className = "sparkle";
+      star.textContent = i % 3 === 0 ? "✦" : "✧";
+      const angle = rand(0, Math.PI * 2);
+      const distance = rand(60, 160);
+      star.style.left = `${x}px`;
+      star.style.top = `${y}px`;
+      star.style.setProperty("--dx", `${(Math.cos(angle) * distance).toFixed(1)}px`);
+      star.style.setProperty("--dy", `${(Math.sin(angle) * distance).toFixed(1)}px`);
+      star.style.setProperty("--rot", `${rand(-180, 180).toFixed(1)}deg`);
+      star.style.setProperty("--dur", `${rand(700, 1100).toFixed(0)}ms`);
+      star.style.setProperty("--delay", `${rand(0, 120).toFixed(0)}ms`);
+      star.addEventListener("animationend", () => star.remove(), { once: true });
+      window.setTimeout(() => star.remove(), 1500);
+      sparkleLayer.appendChild(star);
+    }
+  };
+
   const copyLink = async () => {
     try {
       if (navigator.clipboard?.writeText) {
@@ -37,6 +59,7 @@
         if (!copied) throw new Error("execCommand copy failed");
       }
       showToast("Link do Lyrify copiado!");
+      burstSparkles(innerWidth / 2, innerHeight - 80, 10);
     } catch {
       showToast("Não foi possível copiar o link");
     }
@@ -480,7 +503,10 @@
         event.preventDefault();
         if (navigator.share) {
           navigator.share({ title: "Lyrify Music™", text: shareText, url })
-            .then(() => showToast("Compartilhado!"))
+            .then(() => {
+              showToast("Compartilhado!");
+              burstSparkles(innerWidth / 2, innerHeight - 80, 12);
+            })
             .catch((err) => {
               if (err?.name !== "AbortError") copyLink();
             });
@@ -576,27 +602,7 @@
     }
 
     const rect = sparkTrigger.getBoundingClientRect();
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
-    const rand = (min, max) => min + Math.random() * (max - min);
-
-    for (let i = 0; i < 16; i += 1) {
-      const star = document.createElement("span");
-      star.className = "sparkle";
-      star.textContent = i % 3 === 0 ? "✦" : "✧";
-      const angle = rand(0, Math.PI * 2);
-      const distance = rand(60, 160);
-      star.style.left = `${x}px`;
-      star.style.top = `${y}px`;
-      star.style.setProperty("--dx", `${(Math.cos(angle) * distance).toFixed(1)}px`);
-      star.style.setProperty("--dy", `${(Math.sin(angle) * distance).toFixed(1)}px`);
-      star.style.setProperty("--rot", `${rand(-180, 180).toFixed(1)}deg`);
-      star.style.setProperty("--dur", `${rand(700, 1100).toFixed(0)}ms`);
-      star.style.setProperty("--delay", `${rand(0, 120).toFixed(0)}ms`);
-      star.addEventListener("animationend", () => star.remove(), { once: true });
-      window.setTimeout(() => star.remove(), 1500);
-      sparkleLayer?.appendChild(star);
-    }
+    burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
   });
 
   let waitingWorker = null;
