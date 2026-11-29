@@ -1,52 +1,56 @@
-// Blioo - Render engine (modular)
-// Para adicionar um novo perfil: crie data/profiles.json -> profiles["novousuario"]
-// ou crie profiles/novousuario.json e adicione no profiles.json.
-// URL: /?u=lyrify  |  /@lyrify (via vercel.json rewrite)
+// Blioo — Lyrify Music | JS (modular)
 
-async function loadProfile(){
-  const params = new URLSearchParams(location.search);
-  let slug = params.get('u') || params.get('profile') || 'lyrify';
-  // Suporta /@lyrify se vier via rewrite
-  const path = location.pathname.replace(/^\/@?/, '').replace(/\//g,'');
-  if(path && path !== 'index.html' && path !== '') slug = path;
+(() => {
+  "use strict";
 
-  try{
-    const res = await fetch('/data/profiles.json');
-    const data = await res.json();
-    const profile = data.profiles[slug] || data.profiles[data.defaultProfile];
-    render(profile);
-  }catch(e){
-    // Fallback se JSON falhar (ex: abrir arquivo direto)
-    renderFallback();
-  }
-}
+  const url = document.querySelector('link[rel="canonical"]')?.href || location.href;
 
-function render(p){
-  document.getElementById('avatar').src = p.avatar;
-  document.getElementById('avatar').alt = p.name;
-  document.getElementById('name').textContent = p.name;
-  document.getElementById('username').textContent = p.username;
-  document.getElementById('bio').textContent = p.bio;
-  document.getElementById('footer-text').textContent = p.footer;
-  document.title = p.name + ' | Blioo';
-  document.querySelector('.bg').style.backgroundImage = `url('${p.background}')`;
+  // Ano sempre atual
+  document.getElementById("year").textContent = new Date().getFullYear();
 
-  const wrap = document.getElementById('links');
-  wrap.innerHTML = '';
-  p.links.forEach(link => {
-    const a = document.createElement('a');
-    a.href = link.url;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.className = 'btn ' + (link.variant === 'primary' ? 'btn-primary' : 'btn-glass');
-    const icon = link.icon === 'play' ? '▶' : '♫';
-    a.innerHTML = `<span class="icon">${icon}</span><span class="btn-text"><strong>${link.label}</strong><span class="sub">${link.subtitle||''}</span></span><span class="arrow">↗</span>`;
-    wrap.appendChild(a);
+  // Toast acessível
+  const toast = document.getElementById("toast");
+  const toastMsg = document.getElementById("toast-msg");
+  let timer;
+  const showToast = (msg) => {
+    toastMsg.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove("show"), 2400);
+  };
+
+  const copyLink = async () => {
+    try { await navigator.clipboard.writeText(url); showToast("Link copiado!"); }
+    catch { showToast("Não foi possível copiar o link"); }
+  };
+
+  // Compartilhar nativo (mobile) → copiar link (desktop)
+  const shareBtn = document.getElementById("share");
+  shareBtn.hidden = false; // só aparece com JS; página funciona 100% sem JS
+  shareBtn.addEventListener("click", async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "Lyrify Music", text: "A trilha sonora do seu dia. 🎵 — Links oficiais:", url });
+      } catch (err) {
+        if (err?.name !== "AbortError") copyLink();
+      }
+    } else {
+      copyLink();
+    }
   });
-}
 
-function renderFallback(){
-  // Não faz nada - HTML já tem conteúdo de fallback do Lyrify
-}
-
-loadProfile();
+  // Eventos de clique (cookieless). Requer Web Analytics habilitado no projeto.
+  document.querySelectorAll(".profile-btn").forEach((link) => {
+    link.addEventListener("click", () => {
+      const href = link.getAttribute("href") || "";
+      const target = href.includes("instagram.com")
+        ? "instagram"
+        : href.includes("play.google.com")
+          ? "app"
+          : "youtube-music";
+      if (typeof window.va === "function") {
+        window.va("event", { name: "link_click", data: { target } });
+      }
+    });
+  });
+})();

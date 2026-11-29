@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://blioo.vercel.app/sitemap.xml

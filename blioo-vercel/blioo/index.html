@@ -2,47 +2,185 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Lyrify Music | Blioo</title>
-  <meta name="description" content="A trilha sonora do seu dia. 🎵 - Links oficiais do Lyrify Music" />
-  <meta property="og:title" content="Lyrify Music | Blioo" />
-  <meta property="og:description" content="A trilha sonora do seu dia. 🎵" />
-  <meta property="og:image" content="/assets/images/avatar-lyrify.jpg" />
-  <link rel="stylesheet" href="/assets/css/style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <!-- ── Aparência / PWA ── -->
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b0d0c" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="application-name" content="Lyrify Music" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Lyrify Music" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <!-- ── SEO ── -->
+  <title>Lyrify Music™ — Siga no Instagram, App e Playlists | Blioo</title>
+  <meta name="description" content="Siga o Lyrify Music no Instagram, baixe o app gratuitamente e ouça as playlists no YouTube Music. A trilha sonora do seu dia." />
+  <meta name="author" content="Lyrify Music" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://blioo.vercel.app/@lyrify" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+  <!-- ── Open Graph ── -->
+  <meta property="og:site_name" content="Blioo" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Lyrify Music™ (@lyrifyofc) | Blioo" />
+  <meta property="og:description" content="Siga no Instagram, baixe o app e ouça as playlists. A trilha sonora do seu dia." />
+  <meta property="og:url" content="https://blioo.vercel.app/@lyrify" />
+  <meta property="og:image" content="https://blioo.vercel.app/assets/images/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Lyrify Music — A trilha sonora do seu dia" />
+  <meta property="profile:username" content="lyrifyofc" />
+
+  <!-- ── Twitter / X ── -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lyrify Music™ (@lyrifyofc) | Blioo" />
+  <meta name="twitter:description" content="Siga no Instagram, baixe o app e ouça as playlists. A trilha sonora do seu dia." />
+  <meta name="twitter:image" content="https://blioo.vercel.app/assets/images/og-image.png" />
+  <meta name="twitter:image:alt" content="Lyrify Music — A trilha sonora do seu dia" />
+
+  <!-- ── Ícones e PWA ── -->
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="shortcut icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <!-- ── Performance ── -->
+  <link rel="preload" as="image" href="assets/images/avatar-lyrify.jpg" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="//play.google.com" />
+  <link rel="dns-prefetch" href="//music.youtube.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="assets/css/style.css?v=24" />
+
+  <!-- ── Dados estruturados ── -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://blioo.vercel.app/#website",
+        "url": "https://blioo.vercel.app/",
+        "name": "Blioo",
+        "inLanguage": "pt-BR"
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://blioo.vercel.app/@lyrify#webpage",
+        "url": "https://blioo.vercel.app/@lyrify",
+        "name": "Lyrify Music™ (@lyrifyofc) · Blioo",
+        "isPartOf": { "@id": "https://blioo.vercel.app/#website" },
+        "mainEntity": { "@id": "https://blioo.vercel.app/@lyrify#musicgroup" },
+        "image": "https://blioo.vercel.app/assets/images/og-image.png",
+        "inLanguage": "pt-BR"
+      },
+      {
+        "@type": "MusicGroup",
+        "@id": "https://blioo.vercel.app/@lyrify#musicgroup",
+        "name": "Lyrify Music™",
+        "alternateName": "lyrifyofc",
+        "description": "A trilha sonora do seu dia. 🎵",
+        "image": "https://blioo.vercel.app/assets/images/avatar-lyrify.jpg",
+        "url": "https://blioo.vercel.app/@lyrify",
+        "sameAs": [
+          "https://www.instagram.com/lyrifyofc/",
+          "https://music.youtube.com/@lyrifyofc/playlists",
+          "https://play.google.com/store/apps/details?id=com.lyrify.music"
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <div class="bg"></div>
-  <main class="wrap">
-    <div class="brand">✦ <b>blioo</b></div>
-
-    <div class="avatar">
-      <img id="avatar" src="/assets/images/avatar-lyrify.jpg" alt="Lyrify Music" />
+  <main class="stack">
+    <div class="topbar">
+      <span class="brand" aria-hidden="true"><span class="spark">✦</span> blioo</span>
+      <button class="share" id="share" type="button" hidden aria-label="Compartilhar esta página">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>
+      </button>
     </div>
 
-    <h1 id="name">Lyrify Music</h1>
-    <p class="username" id="username">@lyrifyofc</p>
-    <p class="bio" id="bio">A trilha sonora do seu dia. 🎵</p>
+    <img class="avatar" src="assets/images/avatar-lyrify.jpg"
+         alt="Logo do Lyrify Music"
+         width="88" height="88"
+         loading="eager" fetchpriority="high" decoding="async" />
 
-    <!-- Links renderizados via /assets/js/app.js a partir de /data/profiles.json -->
-    <!-- Fallback estático (se JS/JSON falhar, esses botões ainda funcionam) -->
-    <div class="links" id="links">
-      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.lyrify.music" target="_blank" rel="noopener">
-        <span class="icon">▶</span>
-        <span class="btn-text"><strong>Baixar o App Lyrify Music</strong><span class="sub">Disponível no Google Play</span></span>
-        <span class="arrow">↗</span>
+    <header class="identity">
+      <h1>Lyrify Music™</h1>
+      <p class="handle">@lyrifyofc</p>
+      <p class="bio">A trilha sonora do seu dia. 🎵<br />Descubra músicas, letras e muito mais.<br />↓ Baixe o app gratuitamente.</p>
+    </header>
+
+    <nav class="actions" aria-label="Links oficiais do Lyrify Music">
+      <a class="profile-btn profile-btn--primary" style="--i:0"
+         href="https://www.instagram.com/lyrifyofc/"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Seguir Lyrify Music no Instagram (abre em nova aba)">
+        <span class="tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="label">
+          <strong>Seguir no Instagram</strong>
+          <span>@lyrifyofc</span>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
       </a>
-      <a class="btn btn-glass" href="https://music.youtube.com/@lyrifyofc" target="_blank" rel="noopener">
-        <span class="icon">♫</span>
-        <span class="btn-text"><strong>YouTube Music</strong><span class="sub">@lyrifyofc</span></span>
-        <span class="arrow">↗</span>
+
+      <a class="profile-btn" style="--i:1"
+         href="https://play.google.com/store/apps/details?id=com.lyrify.music"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Baixar o App Lyrify Music no Google Play (abre em nova aba)">
+        <span class="tile" aria-hidden="true">
+          <svg viewBox="0 0 512 512"><path fill="#00F076" d="M325.3 234.3 104.6 13l280.8 161.2-60.1 60.1z"/><path fill="#00C3FF" d="M47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0z"/><path fill="#FFCE00" d="m472.2 225.6-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8z"/><path fill="#FF3A44" d="M104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>
+        </span>
+        <span class="label">
+          <strong>Baixar o App Lyrify Music</strong>
+          <span>Google Play</span>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
       </a>
-    </div>
+
+      <a class="profile-btn" style="--i:2"
+         href="https://music.youtube.com/@lyrifyofc/playlists"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Ver as playlists do Lyrify Music no YouTube Music (abre em nova aba)">
+        <span class="tile" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="none" stroke="#FF0000" stroke-width="2.4"/><circle cx="24" cy="24" r="17" fill="#FF0000"/><path d="M20 16.5v15l13-7.5z" fill="#fff"/></svg>
+        </span>
+        <span class="label">
+          <strong>YouTube Music</strong>
+          <span>Playlists do canal</span>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+      </a>
+    </nav>
 
     <footer class="footer">
-      <small id="footer-text">© 2026 Lyrify Music</small>
-      <a class="pill" href="https://blioo.app" target="_blank" rel="noopener">Feito com Blioo</a>
+      <small>© <span id="year">2026</span> Lyrify Music</small>
+      <a class="pill" href="https://blioo.vercel.app" target="_blank" rel="noopener noreferrer"
+         aria-label="Feito com Blioo (abre em nova aba)">
+        <span class="spark" aria-hidden="true">✦</span> Feito com Blioo
+      </a>
     </footer>
   </main>
-  <script src="/assets/js/app.js"></script>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Analytics web (sem cookies) + eventos de clique nos links -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script src="assets/js/app.js?v=24" defer></script>
 </body>
 </html>

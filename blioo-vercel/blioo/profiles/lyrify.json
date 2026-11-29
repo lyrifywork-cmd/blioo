@@ -1,27 +1,38 @@
 {
   "slug": "lyrify",
-  "name": "Lyrify Music",
+  "name": "Lyrify Music™",
   "username": "@lyrifyofc",
-  "bio": "A trilha sonora do seu dia. 🎵",
+  "bio": "A trilha sonora do seu dia. 🎵\nDescubra músicas, letras e muito mais.\n↓ Baixe o app gratuitamente.",
   "avatar": "/assets/images/avatar-lyrify.jpg",
   "background": "/assets/images/bg-gradient.jpg",
+  "footer": "© 2026 Lyrify Music",
   "links": [
+    {
+      "id": "instagram",
+      "label": "Seguir no Instagram",
+      "subtitle": "@lyrifyofc",
+      "url": "https://www.instagram.com/lyrifyofc/",
+      "icon": "instagram",
+      "variant": "primary",
+      "enabled": true
+    },
     {
       "id": "app",
       "label": "Baixar o App Lyrify Music",
-      "subtitle": "Disponível no Google Play",
+      "subtitle": "Google Play",
       "url": "https://play.google.com/store/apps/details?id=com.lyrify.music",
       "icon": "play",
-      "variant": "primary"
+      "variant": "glass",
+      "enabled": true
     },
     {
       "id": "youtube-music",
       "label": "YouTube Music",
-      "subtitle": "@lyrifyofc",
-      "url": "https://music.youtube.com/@lyrifyofc",
+      "subtitle": "Playlists do canal",
+      "url": "https://music.youtube.com/@lyrifyofc/playlists",
       "icon": "music",
-      "variant": "glass"
+      "variant": "glass",
+      "enabled": true
     }
-  ],
-  "footer": "© 2026 Lyrify Music"
+  ]
 }
