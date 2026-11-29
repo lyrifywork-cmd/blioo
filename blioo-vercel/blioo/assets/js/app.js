@@ -77,6 +77,9 @@
     compactHeader.toggleAttribute("inert", !scrolled);
     compactHeader.setAttribute("aria-hidden", scrolled ? "false" : "true");
     topbar.classList.toggle("is-hidden", scrolled);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? Math.min(100, Math.round((y / max) * 100)) : 0;
+    compactHeader.style.setProperty("--progress", `${progress}%`);
   }
 
   const openShare = () => {
@@ -112,6 +115,11 @@
   closeBtn.addEventListener("click", closeShare);
   backdrop.addEventListener("click", closeShare);
   compactShare.addEventListener("click", openShare);
+  document.querySelectorAll('a[target="_blank"]').forEach((link) => {
+    if (!link.hasAttribute("aria-describedby")) {
+      link.setAttribute("aria-describedby", "external-hint");
+    }
+  });
   window.addEventListener("scroll", syncCompact, { passive: true });
   syncCompact();
 

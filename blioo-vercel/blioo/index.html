@@ -51,12 +51,10 @@
 
   <!-- ── Performance ── -->
   <link rel="preload" as="image" href="assets/images/avatar-lyrify.jpg" fetchpriority="high" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-latin.woff2" crossorigin />
   <link rel="dns-prefetch" href="//play.google.com" />
   <link rel="dns-prefetch" href="//music.youtube.com" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" />
-  <link rel="stylesheet" href="assets/css/style.css?v=32" />
+  <link rel="stylesheet" href="assets/css/style.css?v=33" />
 
   <!-- ── Dados estruturados ── -->
   <script type="application/ld+json">
@@ -100,6 +98,8 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
   <header class="compact-header" id="compact-header" aria-hidden="true" inert>
     <img src="assets/images/avatar-lyrify.jpg" alt="" width="32" height="32" />
     <span>Lyrify Music™</span>
@@ -108,7 +108,9 @@
     </button>
   </header>
 
-  <main class="stack">
+  <main class="stack" id="conteudo">
+    <span class="sr-only" id="external-hint">Abre em nova aba</span>
+
     <div class="topbar">
       <span class="brand" aria-hidden="true"><span class="spark">✦</span> blioo</span>
       <button class="share" id="share" type="button" hidden aria-label="Compartilhar esta página">
@@ -264,6 +266,6 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script src="assets/js/app.js?v=32" defer></script>
+  <script src="assets/js/app.js?v=33" defer></script>
 </body>
 </html>
