@@ -295,7 +295,16 @@ body {
 .profile-btn--primary:active { background: #b9e85d; }
 
 @media (hover: hover) {
-  .profile-btn::after {
+  :is(.profile-btn, .share, .share-action, .share-target, .pill, .share-close, .share-install, .qr-close, .update-banner button) {
+    position: relative;
+    isolation: isolate;
+    transition:
+      background .2s var(--ease),
+      border-color .2s var(--ease),
+      transform .18s var(--ease),
+      box-shadow .2s var(--ease);
+  }
+  :is(.profile-btn, .share, .share-action, .share-target, .pill, .share-close)::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -309,19 +318,34 @@ body {
   .profile-btn--primary::after {
     background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .30), transparent 65%);
   }
-  .profile-btn:hover::after { opacity: 1; }
-  .profile-btn:hover {
-    background: rgb(255 255 255 / .11);
-    border-color: rgb(199 242 107 / .35);
-    transform: translateY(-2px);
+  :is(.profile-btn, .share, .share-action, .share-target, .pill, .share-close) > * {
+    position: relative;
+    z-index: 1;
   }
+  :is(.profile-btn, .share, .share-action, .share-target, .pill, .share-close, .share-install, .qr-close, .update-banner button):hover {
+    transform: translateY(-2px);
+    border-color: rgb(199 242 107 / .42);
+    box-shadow: 0 8px 22px rgb(0 0 0 / .28);
+  }
+  :is(.profile-btn, .share, .share-action, .share-target, .pill, .share-close):hover::after { opacity: 1; }
+  .profile-btn:hover { background: rgb(255 255 255 / .11); }
   .profile-btn:hover .arrow { translate: 3px -3px; }
-  .profile-btn--primary:hover {
+  .profile-btn.profile-btn--primary:hover {
     background-color: #d4f78e;
     background-position: -40% 0;
     border-color: transparent;
   }
-  .share:hover { background: rgb(199 242 107 / .14); border-color: var(--lime); }
+  .share:hover { background: rgb(199 242 107 / .14); }
+  .share-grid .share-target:hover { background: rgb(127 227 194 / .12); border-color: rgb(127 227 194 / .38); }
+  .share-actions .share-action:hover { background: rgb(127 227 194 / .16); border-color: rgb(199 242 107 / .55); }
+  .share-action:hover svg { translate: 2px 0; }
+  .pill:hover { color: var(--text); }
+  .pill:hover .spark { transform: rotate(18deg); }
+  .share-close:hover svg { transform: rotate(90deg); }
+  .share-install:hover, .qr-close:hover, .update-banner button:hover {
+    background: rgb(199 242 107 / .14);
+    color: var(--text);
+  }
 }
 
 /* ── Rodapé ── */
@@ -349,7 +373,7 @@ body {
   text-decoration: none;
   transition: color .2s var(--ease), border-color .2s var(--ease), transform .15s var(--ease);
 }
-.pill .spark { color: var(--lime); }
+.pill .spark { display: inline-block; color: var(--lime); transition: transform .2s var(--ease); }
 .pill:active { transform: scale(.97); color: var(--text); }
 
 /* ── Toast ── */
@@ -588,7 +612,7 @@ body {
   color: var(--text);
   cursor: pointer;
 }
-.share-close svg { width: 18px; height: 18px; }
+.share-close svg { width: 18px; height: 18px; transition: transform .25s var(--ease); }
 
 .share-card {
   display: flex;
@@ -640,7 +664,7 @@ body {
   cursor: pointer;
   transition: background .18s var(--ease), border-color .18s var(--ease), transform .15s var(--ease);
 }
-.share-action svg { width: 20px; height: 20px; flex: none; color: var(--mint); }
+.share-action svg { width: 20px; height: 20px; flex: none; color: var(--mint); transition: translate .2s var(--ease); }
 .share-action:active { transform: scale(.97); }
 
 .share-grid {
@@ -684,9 +708,6 @@ body {
 }
 .share-icon svg { width: 20px; height: 20px; }
 .share-target:active { transform: scale(.96); background: rgb(127 227 194 / .14); }
-@media (hover: hover) {
-  .share-target:hover { background: rgb(127 227 194 / .12); border-color: rgb(127 227 194 / .38); }
-}
 
 @media (min-width: 640px) {
   .share-sheet {

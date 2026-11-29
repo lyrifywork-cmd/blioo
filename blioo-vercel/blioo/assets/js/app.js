@@ -140,7 +140,10 @@
   syncCompact();
 
   if (matchMedia("(hover: hover)").matches) {
-    document.querySelectorAll(".profile-btn").forEach((btn) => {
+    const hoverTargets = document.querySelectorAll(
+      ".profile-btn, .share, .share-action, .share-target, .pill, .share-close"
+    );
+    hoverTargets.forEach((btn) => {
       let frame = 0;
       let pending = null;
       btn.addEventListener(

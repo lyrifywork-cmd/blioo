@@ -1,10 +1,10 @@
 // Gerado por scripts/generate-sw.py — nao editar manualmente.
-const CACHE = "blioo-d8ff3e97784b";
+const CACHE = "blioo-fee05dc43534";
 const PRECACHE = [
   "/",
   "/README.md",
   "/assets/css/style.css",
-  "/assets/css/style.css?v=38",
+  "/assets/css/style.css?v=39",
   "/assets/fonts/outfit-latin.woff2",
   "/assets/images/avatar-lyrify.jpg",
   "/assets/images/bg-gradient.jpg",
@@ -14,7 +14,7 @@ const PRECACHE = [
   "/assets/images/og-image.png",
   "/assets/images/qr-code.png",
   "/assets/js/app.js",
-  "/assets/js/app.js?v=38",
+  "/assets/js/app.js?v=39",
   "/data/profiles.json",
   "/favicon.ico",
   "/manifest.webmanifest",
