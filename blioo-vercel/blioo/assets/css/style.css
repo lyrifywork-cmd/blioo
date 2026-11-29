@@ -311,6 +311,25 @@ body {
   white-space: nowrap;
 }
 
+.share-grid-wrap { position: relative; }
+.share-grid-wrap::after {
+  content: "›";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 28px;
+  height: 56px;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(to right, transparent, var(--satin) 45%);
+  color: var(--lime);
+  font-size: 24px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.share-grid-wrap.at-end::after { display: none; }
+
 .share-grid {
   display: flex;
   gap: 8px;
@@ -429,4 +448,14 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Alto contraste do Windows: preservar bordas e ícones */
+@media (forced-colors: active) {
+  .share-sheet, .share-card, .share-target, .share-close, .share-icon {
+    border: 1px solid CanvasText;
+  }
+  .share-sheet { background: Canvas; color: CanvasText; }
+  .share-icon { background: Canvas; color: LinkText; }
+  .share-grid-wrap::after { color: LinkText; background: Canvas; }
 }

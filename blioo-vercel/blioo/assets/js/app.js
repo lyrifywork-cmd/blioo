@@ -32,8 +32,9 @@
         input.style.opacity = "0";
         document.body.appendChild(input);
         input.select();
-        document.execCommand("copy");
+        const copied = document.execCommand("copy");
         input.remove();
+        if (!copied) throw new Error("execCommand copy failed");
       }
       showToast("Link copiado!");
     } catch {
@@ -52,7 +53,16 @@
   const backdrop = document.getElementById("share-backdrop");
   const sheet = document.getElementById("share-sheet");
   const closeBtn = document.getElementById("share-close");
+  const pageRoot = document.querySelector(".stack");
+  const gridWrap = document.querySelector(".share-grid-wrap");
+  const grid = document.querySelector(".share-grid");
   let lastFocused = null;
+
+  const updateGridHint = () => {
+    if (!gridWrap || !grid) return;
+    const atEnd = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 8;
+    gridWrap.classList.toggle("at-end", atEnd);
+  };
 
   const focusables = () =>
     Array.from(sheet.querySelectorAll('a[href], button:not([disabled])'));
@@ -63,14 +73,24 @@
     sheet.hidden = false;
     document.body.style.overflow = "hidden";
     closeBtn.focus();
+    pageRoot.inert = true;
+    pageRoot.setAttribute("aria-hidden", "true");
+    updateGridHint();
     track("share_open", {});
   };
 
   const closeShare = () => {
+    if (sheet.contains(document.activeElement)) document.activeElement.blur();
     backdrop.hidden = true;
     sheet.hidden = true;
     document.body.style.overflow = "";
-    if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+    pageRoot.removeAttribute("aria-hidden");
+    pageRoot.inert = false;
+    const target =
+      lastFocused && lastFocused !== document.body && lastFocused.isConnected
+        ? lastFocused
+        : shareBtn;
+    target.focus();
   };
 
   shareBtn.hidden = false; // só aparece com JS; página funciona 100% sem JS
@@ -78,7 +98,10 @@
   closeBtn.addEventListener("click", closeShare);
   backdrop.addEventListener("click", closeShare);
 
-  sheet.addEventListener("keydown", (event) => {
+  grid?.addEventListener("scroll", updateGridHint);
+
+  document.addEventListener("keydown", (event) => {
+    if (sheet.hidden) return;
     if (event.key === "Escape") {
       closeShare();
       return;
