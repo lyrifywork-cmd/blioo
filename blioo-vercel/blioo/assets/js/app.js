@@ -56,6 +56,9 @@
   const backdrop = document.getElementById("share-backdrop");
   const sheet = document.getElementById("share-sheet");
   const closeBtn = document.getElementById("share-close");
+  const qrOverlay = document.getElementById("qr-overlay");
+  const qrClose = document.getElementById("qr-close");
+  const shareInstall = document.getElementById("share-install");
   const pageRoot = document.querySelector(".stack");
   const gridWrap = document.querySelector(".share-grid-wrap");
   const grid = document.querySelector(".share-grid");
@@ -122,7 +125,33 @@
 
   grid?.addEventListener("scroll", updateGridHint);
 
+  let lastQrFocus = null;
+  const openQr = () => {
+    lastQrFocus = document.activeElement;
+    qrOverlay.hidden = false;
+    qrClose.focus();
+    document.body.style.overflow = "hidden";
+    track("share", { target: "qr" });
+  };
+  const closeQr = () => {
+    qrOverlay.hidden = true;
+    document.body.style.overflow = sheet.hidden ? "" : "hidden";
+    if (lastQrFocus && typeof lastQrFocus.focus === "function") lastQrFocus.focus();
+  };
+  qrClose.addEventListener("click", closeQr);
+  qrOverlay.addEventListener("click", (event) => {
+    if (event.target === qrOverlay) closeQr();
+  });
+
   document.addEventListener("keydown", (event) => {
+    if (!qrOverlay.hidden) {
+      if (event.key === "Escape") closeQr();
+      if (event.key === "Tab") {
+        event.preventDefault();
+        qrClose.focus();
+      }
+      return;
+    }
     if (sheet.hidden) return;
     if (event.key === "Escape") {
       closeShare();
@@ -165,6 +194,9 @@
         copyLink();
       } else if (name === "tiktok") {
         copyLink();
+      } else if (name === "qr") {
+        event.preventDefault();
+        openQr();
       } else if (name === "mais") {
         event.preventDefault();
         if (navigator.share) {
@@ -198,6 +230,39 @@
   const updateNow = document.getElementById("update-now");
   const updateDismiss = document.getElementById("update-dismiss");
   let waitingWorker = null;
+  let deferredPrompt = null;
+
+  const dismissed = () => {
+    try { return localStorage.getItem("blioo-install-dismissed") === "1"; } catch { return false; }
+  };
+  const dismiss = () => {
+    try { localStorage.setItem("blioo-install-dismissed", "1"); } catch { /* modo privado */ }
+  };
+  const isIOS =
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  if (isIOS && !dismissed()) {
+    shareInstall.textContent = "Como instalar";
+    shareInstall.hidden = false;
+  }
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+    if (!dismissed()) shareInstall.hidden = false;
+  });
+  shareInstall.addEventListener("click", async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      if (choice?.outcome === "dismissed") dismiss();
+    } else if (isIOS) {
+      showToast("Toque em Compartilhar → Adicionar à Tela de Início");
+      dismiss();
+    }
+    shareInstall.hidden = true;
+  });
 
   const showUpdate = (registration) => {
     if (!registration.waiting || !banner) return;
