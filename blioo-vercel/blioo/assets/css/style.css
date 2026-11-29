@@ -133,6 +133,22 @@ body {
   opacity: .05;
   mix-blend-mode: soft-light;
 }
+.cursor-halo {
+  position: absolute;
+  left: var(--hx, 50%);
+  top: var(--hy, 50%);
+  width: 48vmax;
+  height: 48vmax;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(199 242 107 / .12), transparent 65%);
+  filter: blur(60px);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cursor-halo { opacity: .9; }
+}
 @keyframes drift {
   from { transform: translate3d(-3%, -2%, 0) scale(1); }
   to   { transform: translate3d(4%, 3%, 0) scale(1.12); }
@@ -385,7 +401,11 @@ body {
   background-position: 140% 0;
   border-color: transparent;
   color: #18200f;
-  transition: background-color .2s var(--ease), background-position .55s var(--ease), border-color .2s var(--ease), transform .15s var(--ease);
+  box-shadow: 0 10px 30px rgb(199 242 107 / .18);
+  transition: background-color .2s var(--ease), background-position .55s var(--ease), border-color .2s var(--ease), transform .15s var(--ease), box-shadow .2s var(--ease);
+}
+.profile-btn.profile-btn--primary:hover {
+  box-shadow: 0 12px 32px rgb(199 242 107 / .24);
 }
 .profile-btn--primary .tile { background: rgb(24 32 15 / .10); }
 .profile-btn--primary .label span { color: #3b5320; }
@@ -1085,6 +1105,7 @@ body.presenting .update-banner { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .cursor-halo { display: none; }
   ::view-transition-old(share-panel), ::view-transition-new(share-panel),
   ::view-transition-old(share-backdrop), ::view-transition-new(share-backdrop),
   ::view-transition-old(qr-panel), ::view-transition-new(qr-panel),

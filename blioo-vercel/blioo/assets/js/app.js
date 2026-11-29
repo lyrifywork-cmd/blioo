@@ -182,6 +182,31 @@
 
   grid?.addEventListener("scroll", updateGridHint);
 
+  const cursorHalo = document.querySelector(".cursor-halo");
+  if (
+    cursorHalo &&
+    matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !reduceMotion()
+  ) {
+    let haloFrame = 0;
+    let haloPoint = null;
+    document.addEventListener(
+      "pointermove",
+      (event) => {
+        haloPoint = { x: event.clientX, y: event.clientY };
+        if (haloFrame) return;
+        haloFrame = requestAnimationFrame(() => {
+          haloFrame = 0;
+          if (!haloPoint) return;
+          cursorHalo.style.setProperty("--hx", `${haloPoint.x}px`);
+          cursorHalo.style.setProperty("--hy", `${haloPoint.y}px`);
+          haloPoint = null;
+        });
+      },
+      { passive: true }
+    );
+  }
+
   const qrData = {
     page: {
       src: "assets/images/qr-code.png",
