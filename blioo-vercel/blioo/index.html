@@ -54,7 +54,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/outfit-latin.woff2" crossorigin />
   <link rel="dns-prefetch" href="//play.google.com" />
   <link rel="dns-prefetch" href="//music.youtube.com" />
-  <link rel="stylesheet" href="assets/css/style.css?v=40" />
+  <link rel="stylesheet" href="assets/css/style.css?v=42" />
 
   <!-- ── Dados estruturados ── -->
   <script type="application/ld+json">
@@ -143,7 +143,8 @@
     </header>
 
     <nav class="actions" aria-label="Links oficiais do Lyrify Music">
-      <a class="profile-btn profile-btn--primary" style="--i:3"
+      <div class="action-item">
+      <a class="profile-btn profile-btn--primary" style="--i:3" data-deep="app"
          href="https://play.google.com/store/apps/details?id=com.lyrify.music"
          target="_blank" rel="noopener noreferrer"
          aria-label="Baixar o App Lyrify Music no Google Play (abre em nova aba)">
@@ -156,8 +157,11 @@
         </span>
         <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
       </a>
+      <button class="btn-qr" type="button" data-qr="app" aria-label="Ver QR do App no Google Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 19h2v2h-2z"/></svg></button>
+      </div>
 
-      <a class="profile-btn" style="--i:4"
+      <div class="action-item">
+      <a class="profile-btn" style="--i:4" data-deep="instagram"
          href="https://www.instagram.com/lyrifyofc/"
          target="_blank" rel="noopener noreferrer"
          aria-label="Seguir Lyrify Music no Instagram (abre em nova aba)">
@@ -170,8 +174,11 @@
         </span>
         <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
       </a>
+      <button class="btn-qr" type="button" data-qr="instagram" aria-label="Ver QR do Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 19h2v2h-2z"/></svg></button>
+      </div>
 
-      <a class="profile-btn" style="--i:5"
+      <div class="action-item">
+      <a class="profile-btn" style="--i:5" data-deep="youtube"
          href="https://music.youtube.com/@lyrifyofc/playlists"
          target="_blank" rel="noopener noreferrer"
          aria-label="Ver as playlists do Lyrify Music no YouTube Music (abre em nova aba)">
@@ -184,8 +191,11 @@
         </span>
         <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
       </a>
+      <button class="btn-qr" type="button" data-qr="youtube" aria-label="Ver QR das playlists do YouTube Music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 19h2v2h-2z"/></svg></button>
+      </div>
 
-      <a class="profile-btn" style="--i:6"
+      <div class="action-item">
+      <a class="profile-btn" style="--i:6" data-deep="tiktok"
          href="https://www.tiktok.com/@lyrifyofc"
          target="_blank" rel="noopener noreferrer"
          aria-label="Abrir o TikTok do Lyrify Music (abre em nova aba)">
@@ -198,6 +208,8 @@
         </span>
         <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
       </a>
+      <button class="btn-qr" type="button" data-qr="tiktok" aria-label="Ver QR do TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 19h2v2h-2z"/></svg></button>
+      </div>
     </nav>
 
     <footer class="footer" style="--i:7">
@@ -286,8 +298,8 @@
     <div class="qr-card">
       <button class="qr-close" id="qr-close" type="button" aria-label="Fechar QR Code">×</button>
       <h2 id="qr-title">Compartilhe com QR</h2>
-      <img src="assets/images/qr-code.png" alt="QR Code para blioo.vercel.app/@lyrify" width="280" height="280" />
-      <p>blioo.vercel.app/@lyrify</p>
+      <img id="qr-image" src="assets/images/qr-code.png" alt="QR Code para blioo.vercel.app/@lyrify" width="280" height="280" />
+      <p id="qr-caption">blioo.vercel.app/@lyrify</p>
       <span class="spark" aria-hidden="true">✦</span>
     </div>
   </div>
@@ -308,6 +320,6 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script src="assets/js/app.js?v=40" defer></script>
+  <script src="assets/js/app.js?v=42" defer></script>
 </body>
 </html>

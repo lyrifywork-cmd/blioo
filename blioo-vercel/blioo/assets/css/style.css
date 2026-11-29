@@ -255,6 +255,29 @@ body {
 
 /* ── Pilha de botões ── */
 .actions { display: flex; flex-direction: column; gap: 14px; }
+.action-item { position: relative; }
+.action-item .profile-btn { padding-right: 64px; }
+.btn-qr {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--lime);
+  cursor: pointer;
+  transition: background .2s var(--ease), border-color .2s var(--ease), transform .18s var(--ease);
+}
+.btn-qr svg { width: 19px; height: 19px; }
+.btn-qr:active { transform: scale(.92); }
+@media (hover: hover) {
+  .btn-qr:hover { background: rgb(199 242 107 / .14); border-color: var(--lime); }
+}
 
 .profile-btn {
   position: relative;
@@ -818,18 +841,18 @@ body {
     padding-top: max(76px, calc(32px + env(safe-area-inset-top)));
     padding-bottom: max(8px, env(safe-area-inset-bottom));
   }
-  .avatar-frame { width: 56px; height: 56px; margin-bottom: 8px; }
+  .avatar-frame { width: 56px; height: 56px; margin-bottom: 4px; }
   .avatar { width: 56px; height: 56px; }
-  .identity { margin-bottom: 12px; }
+  .identity { margin-bottom: 8px; }
   .identity h1 { font-size: 1.5rem; }
   .handle { margin-top: 2px; }
   .bio { margin-top: 6px; font-size: .75rem; line-height: 1.35; }
-  .actions { gap: 6px; }
+  .actions { gap: 4px; }
   .profile-btn { min-height: 48px; padding: 5px 12px; }
   .profile-btn .label { gap: 2px; }
   .profile-btn .label strong { font-size: .875rem; }
   .profile-btn .label span { font-size: .75rem; }
-  .footer { margin-top: 12px; gap: 6px; }
+  .footer { margin-top: 8px; gap: 4px; }
   .footer small { font-size: .75rem; }
   .share-actions { gap: 8px; margin-bottom: 10px; }
   .share-action { min-height: 48px; }

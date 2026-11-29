@@ -58,6 +58,9 @@
   const closeBtn = document.getElementById("share-close");
   const qrOverlay = document.getElementById("qr-overlay");
   const qrClose = document.getElementById("qr-close");
+  const qrImage = document.getElementById("qr-image");
+  const qrTitle = document.getElementById("qr-title");
+  const qrCaption = document.getElementById("qr-caption");
   const shareInstall = document.getElementById("share-install");
   const pageRoot = document.querySelector(".stack");
   const gridWrap = document.querySelector(".share-grid-wrap");
@@ -174,16 +177,59 @@
 
   grid?.addEventListener("scroll", updateGridHint);
 
+  const qrData = {
+    page: {
+      src: "assets/images/qr-code.png",
+      alt: "QR Code para blioo.vercel.app/@lyrify",
+      title: "Compartilhe com QR",
+      caption: "blioo.vercel.app/@lyrify",
+    },
+    app: {
+      src: "assets/images/qr-app.png",
+      alt: "QR Code do App Lyrify Music no Google Play",
+      title: "QR do App",
+      caption: "Baixe o App no Google Play",
+    },
+    instagram: {
+      src: "assets/images/qr-instagram.png",
+      alt: "QR Code do Instagram @lyrifyofc",
+      title: "QR do Instagram",
+      caption: "@lyrifyofc no Instagram",
+    },
+    youtube: {
+      src: "assets/images/qr-youtube.png",
+      alt: "QR Code das playlists no YouTube Music",
+      title: "QR das playlists",
+      caption: "Playlists no YouTube Music",
+    },
+    tiktok: {
+      src: "assets/images/qr-tiktok.png",
+      alt: "QR Code do TikTok @lyrifyofc",
+      title: "QR do TikTok",
+      caption: "@lyrifyofc no TikTok",
+    },
+  };
+
   let lastQrFocus = null;
-  const openQr = () => {
+  const openQr = (kind = "page") => {
+    const data = qrData[kind] || qrData.page;
+    if (qrImage) {
+      qrImage.src = data.src;
+      qrImage.alt = data.alt;
+    }
+    if (qrTitle) qrTitle.textContent = data.title;
+    if (qrCaption) qrCaption.textContent = data.caption;
     lastQrFocus = document.activeElement;
     transitionDOM(() => {
       qrOverlay.hidden = false;
       qrClose.focus();
       document.body.style.overflow = "hidden";
-      track("share", { target: "qr" });
+      track("share", { target: "qr", kind });
     });
   };
+  document.querySelectorAll("[data-qr]").forEach((button) => {
+    button.addEventListener("click", () => openQr(button.dataset.qr));
+  });
   const closeQr = () => {
     transitionDOM(() => {
       qrOverlay.hidden = true;
@@ -268,9 +314,11 @@
       } else if (name === "mais") {
         event.preventDefault();
         if (navigator.share) {
-          navigator.share({ title: "Lyrify Music™", text: shareText, url }).catch((err) => {
-            if (err?.name !== "AbortError") copyLink();
-          });
+          navigator.share({ title: "Lyrify Music™", text: shareText, url })
+            .then(() => showToast("Compartilhado!"))
+            .catch((err) => {
+              if (err?.name !== "AbortError") copyLink();
+            });
         } else {
           copyLink();
         }
@@ -297,6 +345,50 @@
   const banner = document.getElementById("update-banner");
   const updateNow = document.getElementById("update-now");
   const updateDismiss = document.getElementById("update-dismiss");
+  // ── Deep links inteligentes ──
+  const appSchemes = {
+    app: { android: "market://details?id=com.lyrify.music", ios: null },
+    instagram: {
+      android: "instagram://user?username=lyrifyofc",
+      ios: "instagram://user?username=lyrifyofc",
+    },
+    youtube: { android: null, ios: null },
+    tiktok: {
+      android: "tiktok://user?unique_id=lyrifyofc",
+      ios: "tiktok://user?unique_id=lyrifyofc",
+    },
+  };
+  const deepLinkFor = (kind, ua = navigator.userAgent) => {
+    if (!/(Android|iPhone|iPad|iPod|Mobile)/i.test(ua)) return null;
+    const entry = appSchemes[kind];
+    if (!entry) return null;
+    const ios = /iPad|iPhone|iPod/.test(ua);
+    return ios ? entry.ios : entry.android;
+  };
+
+  document.querySelectorAll("[data-deep]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+      ) return;
+      const scheme = deepLinkFor(link.dataset.deep);
+      if (!scheme) return;
+      event.preventDefault();
+      const web = link.href;
+      let opened = false;
+      const onHidden = () => { if (document.hidden) opened = true; };
+      document.addEventListener("visibilitychange", onHidden, { once: true });
+      try { window.location.href = scheme; } catch { /* esquema indisponível */ }
+      window.setTimeout(() => {
+        document.removeEventListener("visibilitychange", onHidden);
+        if (!opened && !document.hidden) window.location.href = web;
+      }, 900);
+      track("deep_link", { target: link.dataset.deep });
+    });
+  });
+
   // ── Easter egg do ✦ ──
   const sparkTrigger = document.getElementById("spark-trigger");
   const sparkleLayer = document.getElementById("sparkle-layer");
