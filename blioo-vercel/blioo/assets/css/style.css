@@ -149,9 +149,13 @@ body {
 .profile-btn .arrow { width: 18px; height: 18px; margin-left: auto; flex: none; color: var(--lime); }
 
 .profile-btn--primary {
-  background: var(--lime);
+  background-color: var(--lime);
+  background-image: linear-gradient(105deg, transparent 25%, rgb(255 255 255 / .26) 50%, transparent 75%);
+  background-size: 220% 100%;
+  background-position: 140% 0;
   border-color: transparent;
   color: #18200f;
+  transition: background-color .2s var(--ease), background-position .55s var(--ease), border-color .2s var(--ease), transform .15s var(--ease);
 }
 .profile-btn--primary .tile { background: rgb(24 32 15 / .10); }
 .profile-btn--primary .label span { color: #3b5320; }
@@ -166,7 +170,11 @@ body {
     border-color: rgb(199 242 107 / .35);
     transform: translateY(-1px);
   }
-  .profile-btn--primary:hover { background: #d4f78e; border-color: transparent; }
+  .profile-btn--primary:hover {
+    background-color: #d4f78e;
+    background-position: -40% 0;
+    border-color: transparent;
+  }
   .share:hover { background: rgb(199 242 107 / .14); border-color: var(--lime); }
 }
 
@@ -218,9 +226,10 @@ body {
   box-shadow: 0 10px 30px rgb(0 0 0 / .40);
   font-size: .875rem;
   font-weight: 700;
-  transition: opacity .25s var(--ease), translate .25s var(--ease);
+  scale: .96;
+  transition: opacity .28s var(--ease), translate .28s var(--ease), scale .28s var(--ease);
 }
-.toast.show { opacity: 1; translate: -50% 0; }
+.toast.show { opacity: 1; translate: -50% 0; scale: 1; }
 .toast svg { width: 16px; height: 16px; flex: none; color: var(--lime); }
 
 /* ── Modal de compartilhamento ── */
@@ -446,6 +455,36 @@ body {
     z-index: 10;
   }
 }
+/* ── Celular deitado: duas colunas, sem rolagem ── */
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 600px) {
+  body { padding: 12px max(20px, env(safe-area-inset-right)) 12px max(20px, env(safe-area-inset-left)); }
+  .stack {
+    width: min(900px, 100%);
+    display: grid;
+    grid-template-columns: minmax(220px, .9fr) minmax(300px, 1.1fr);
+    grid-template-areas: "topbar actions" "avatar actions" "identity actions" "footer footer";
+    align-items: center;
+    column-gap: 32px;
+    row-gap: 4px;
+  }
+  .topbar {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: auto;
+    margin: 0;
+    grid-area: topbar;
+  }
+  .avatar { grid-area: avatar; width: 64px; height: 64px; margin: 0; }
+  .identity { grid-area: identity; margin: 8px 0 0; text-align: left; }
+  .identity h1 { font-size: 1.25rem; }
+  .bio { margin: 6px 0 0; max-width: 42ch; }
+  .actions { grid-area: actions; gap: 8px; }
+  .profile-btn { min-height: 48px; padding: 6px 12px; }
+  .footer { grid-area: footer; margin-top: 10px; gap: 6px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
