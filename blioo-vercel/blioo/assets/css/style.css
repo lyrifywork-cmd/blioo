@@ -620,6 +620,34 @@ body {
   line-height: 1;
   cursor: pointer;
 }
+.present-controls {
+  position: absolute;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: calc(100vw - 40px);
+}
+.present-dot, .present-toggle {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
+  color: var(--muted);
+  font: inherit;
+  font-size: .8125rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.present-dot.active {
+  background: var(--lime);
+  border-color: transparent;
+  color: #18200f;
+}
 .qr-present {
   margin-top: 12px;
   min-height: 44px;

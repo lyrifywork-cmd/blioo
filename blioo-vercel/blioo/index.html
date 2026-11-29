@@ -54,7 +54,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/outfit-latin.woff2" crossorigin />
   <link rel="dns-prefetch" href="//play.google.com" />
   <link rel="dns-prefetch" href="//music.youtube.com" />
-  <link rel="stylesheet" href="assets/css/style.css?v=46" />
+  <link rel="stylesheet" href="assets/css/style.css?v=47" />
 
   <!-- ── Dados estruturados ── -->
   <script type="application/ld+json">
@@ -324,6 +324,13 @@
     <img id="present-image" src="assets/images/qr-code.png" alt="QR Code para blioo.vercel.app/@lyrify" width="520" height="520" />
     <p id="present-caption">blioo.vercel.app/@lyrify</p>
     <span class="spark" aria-hidden="true">✦</span>
+    <div class="present-controls" role="group" aria-label="Controles da apresentação">
+      <button class="present-dot" type="button" data-dest="app">App</button>
+      <button class="present-dot" type="button" data-dest="instagram">Instagram</button>
+      <button class="present-dot" type="button" data-dest="youtube">YouTube</button>
+      <button class="present-dot" type="button" data-dest="tiktok">TikTok</button>
+      <button class="present-toggle" id="present-toggle" type="button" aria-label="Pausar rotação">Pausar</button>
+    </div>
   </section>
 
   <div class="update-banner" id="update-banner" role="status" aria-live="polite" hidden>
@@ -342,6 +349,6 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script src="assets/js/app.js?v=46" defer></script>
+  <script src="assets/js/app.js?v=47" defer></script>
 </body>
 </html>

@@ -66,6 +66,8 @@
   const presentExit = document.getElementById("present-exit");
   const presentImage = document.getElementById("present-image");
   const presentCaption = document.getElementById("present-caption");
+  const presentToggle = document.getElementById("present-toggle");
+  const presentDots = Array.from(document.querySelectorAll(".present-dot"));
   const shareInstall = document.getElementById("share-install");
   const pageRoot = document.querySelector(".stack");
   const gridWrap = document.querySelector(".share-grid-wrap");
@@ -274,13 +276,50 @@
     if (event.target === qrOverlay) closeQr();
   });
 
-  const enterPresent = (kind = "page") => {
+  const presentOrder = ["app", "instagram", "youtube", "tiktok"];
+  let presentIndex = 0;
+  let presentTimer = null;
+  let presentPaused = false;
+
+  const setPresentKind = (kind) => {
     const data = qrData[kind] || qrData.page;
     if (presentImage) {
       presentImage.src = data.src;
       presentImage.alt = data.alt;
     }
     if (presentCaption) presentCaption.textContent = data.caption;
+    presentDots.forEach((dot) => dot.classList.toggle("active", dot.dataset.dest === kind));
+  };
+
+  const stopPresentRotation = () => {
+    if (presentTimer) clearInterval(presentTimer);
+    presentTimer = null;
+  };
+
+  const startPresentRotation = () => {
+    stopPresentRotation();
+    if (reduceMotion() || presentPaused) return;
+    presentTimer = window.setInterval(() => {
+      presentIndex = (presentIndex + 1) % presentOrder.length;
+      const kind = presentOrder[presentIndex];
+      setPresentKind(kind);
+      history.replaceState(null, "", `${location.pathname}?qr=1&dest=${kind}`);
+    }, 8000);
+  };
+
+  const setPaused = (paused) => {
+    presentPaused = paused;
+    if (presentToggle) {
+      presentToggle.textContent = paused ? "Retomar" : "Pausar";
+      presentToggle.setAttribute("aria-label", paused ? "Retomar rotação" : "Pausar rotação");
+    }
+    if (paused) stopPresentRotation();
+    else startPresentRotation();
+  };
+
+  const enterPresent = (kind = "page") => {
+    if (presentOrder.includes(kind)) presentIndex = presentOrder.indexOf(kind);
+    setPresentKind(kind);
     backdrop.hidden = true;
     sheet.hidden = true;
     qrOverlay.hidden = true;
@@ -289,11 +328,13 @@
     document.body.classList.add("presenting");
     document.body.style.overflow = "hidden";
     presentMode.hidden = false;
+    startPresentRotation();
     presentExit.focus();
     track("present_open", { kind });
   };
 
   const exitPresent = () => {
+    stopPresentRotation();
     presentMode.hidden = true;
     document.body.classList.remove("presenting");
     document.body.style.overflow = "";
@@ -302,6 +343,16 @@
   };
 
   presentExit.addEventListener("click", exitPresent);
+  presentToggle?.addEventListener("click", () => setPaused(!presentPaused));
+  presentDots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const kind = dot.dataset.dest;
+      presentIndex = presentOrder.indexOf(kind);
+      setPresentKind(kind);
+      history.replaceState(null, "", `${location.pathname}?qr=1&dest=${kind}`);
+      setPaused(false);
+    });
+  });
   qrPresent?.addEventListener("click", () => {
     history.replaceState(null, "", `${location.pathname}?qr=1&dest=${currentQrKind}`);
     enterPresent(currentQrKind);
@@ -314,7 +365,21 @@
 
   document.addEventListener("keydown", (event) => {
     if (!presentMode.hidden) {
-      if (event.key === "Escape") exitPresent();
+      if (event.key === "Escape") {
+        exitPresent();
+      } else if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        presentIndex =
+          (presentIndex + (event.key === "ArrowRight" ? 1 : -1) + presentOrder.length) %
+          presentOrder.length;
+        const kind = presentOrder[presentIndex];
+        setPresentKind(kind);
+        history.replaceState(null, "", `${location.pathname}?qr=1&dest=${kind}`);
+        startPresentRotation();
+      } else if (event.key === " ") {
+        event.preventDefault();
+        setPaused(!presentPaused);
+      }
       return;
     }
     if (event.altKey || event.ctrlKey || event.metaKey) return;
