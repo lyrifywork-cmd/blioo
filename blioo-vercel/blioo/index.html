@@ -56,7 +56,7 @@
   <link rel="dns-prefetch" href="//play.google.com" />
   <link rel="dns-prefetch" href="//music.youtube.com" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" />
-  <link rel="stylesheet" href="assets/css/style.css?v=24" />
+  <link rel="stylesheet" href="assets/css/style.css?v=25" />
 
   <!-- ── Dados estruturados ── -->
   <script type="application/ld+json">
@@ -171,6 +171,64 @@
     </footer>
   </main>
 
+  <div class="share-backdrop" id="share-backdrop" hidden></div>
+  <section class="share-sheet" id="share-sheet" role="dialog" aria-modal="true" aria-labelledby="share-title" hidden>
+    <div class="share-handle" aria-hidden="true"></div>
+    <div class="share-head">
+      <h2 id="share-title">Compartilhar</h2>
+      <button class="share-close" id="share-close" type="button" aria-label="Fechar compartilhamento">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="share-card">
+      <img src="assets/images/avatar-lyrify.jpg" alt="" width="48" height="48" />
+      <span class="share-card-text">
+        <strong>Lyrify Music™</strong>
+        <span>@lyrifyofc · blioo.vercel.app/@lyrify</span>
+      </span>
+    </div>
+
+    <div class="share-grid" role="group" aria-label="Destinos de compartilhamento">
+      <button class="share-target" type="button" data-share="copiar" aria-label="Copiar link">
+        <span class="share-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 .5l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7-.5l-2 2a5 5 0 0 0 7 7l1-1"/></svg></span>
+        <span>Copiar</span>
+      </button>
+      <a class="share-target" data-share="x" href="#" target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no X (abre em nova aba)">
+        <span class="share-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.3 22H3.2l7.3-8.3L2 2h6.4l4.5 5.9L18.9 2Zm-1.1 18h1.7L7.5 3.9H5.7L17.8 20Z"/></svg></span>
+        <span>X</span>
+      </a>
+      <a class="share-target" data-share="facebook" href="#" target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no Facebook (abre em nova aba)">
+        <span class="share-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg></span>
+        <span>Facebook</span>
+      </a>
+      <a class="share-target" data-share="whatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no WhatsApp (abre em nova aba)">
+        <span class="share-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4a10 10 0 0 0-17.4 6.7A10 10 0 0 0 4 20l1.6-3.6A8 8 0 1 1 17 5.3 8 8 0 0 1 19 15l-3.4-1a5 5 0 0 0-6-6l-1.2.3A5 5 0 0 0 7 17l1.3 1.9A10 10 0 0 0 20 4ZM9 11h1.5l.4 1.2-1 .7a5 5 0 0 0 2 2l.7-1 1.2.4V16H10a5 5 0 0 1-1-5Z"/></svg></span>
+        <span>WhatsApp</span>
+      </a>
+      <a class="share-target" data-share="linkedin" href="#" target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no LinkedIn (abre em nova aba)">
+        <span class="share-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM3 8h3v13H3V8Zm6 0h2.9v1.8h.1A3.2 3.2 0 0 1 15 7.8c3.1 0 3.7 2 3.7 4.6V21h-3v-7.4c0-1.8 0-4-2.4-4s-2.7 1.9-2.7 3.9V21H9V8Z"/></svg></span>
+        <span>LinkedIn</span>
+      </a>
+      <a class="share-target" data-share="telegram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no Telegram (abre em nova aba)">
+        <span class="share-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18 20.1c-.3 1.2-1 1.5-2 .9l-5.6-4.1-2.7 2.6c-.3.3-.6.5-1.2.5l.4-5.6 10.2-9.2c.4-.4-.1-.6-.6-.2L7.4 13.7 2 12.1c-1.2-.4-1.2-1.2.2-1.7l19-7.3c.9-.3 1.7.2 1.7 1.2Z"/></svg></span>
+        <span>Telegram</span>
+      </a>
+      <a class="share-target" data-share="tiktok" href="https://www.tiktok.com/@lyrifyofc" target="_blank" rel="noopener noreferrer" aria-label="Abrir o TikTok do Lyrify Music (abre em nova aba)">
+        <span class="share-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 2c.3 2.4 1.8 4 4.2 4.2V9c-1.6 0-3-.5-4.2-1.4v7.6a6.2 6.2 0 1 1-6.2-6.2c.3 0 .6 0 .9.1v3.2a3 3 0 1 0 2.1 2.9V2H16Z"/></svg></span>
+        <span>TikTok</span>
+      </a>
+      <a class="share-target" data-share="email" href="#" aria-label="Compartilhar por e-mail">
+        <span class="share-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <span>E-mail</span>
+      </a>
+      <button class="share-target" type="button" data-share="mais" aria-label="Mais opções de compartilhamento">
+        <span class="share-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg></span>
+        <span>Mais</span>
+      </button>
+    </div>
+  </section>
+
   <div class="toast" id="toast" role="status" aria-live="polite">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
     <span id="toast-msg"></span>
@@ -181,6 +239,6 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script src="assets/js/app.js?v=24" defer></script>
+  <script src="assets/js/app.js?v=25" defer></script>
 </body>
 </html>

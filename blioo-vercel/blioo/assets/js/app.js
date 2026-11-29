@@ -4,6 +4,7 @@
   "use strict";
 
   const url = document.querySelector('link[rel="canonical"]')?.href || location.href;
+  const shareText = "A trilha sonora do seu dia. 🎵 — Lyrify Music™";
 
   // Ano sempre atual
   document.getElementById("year").textContent = new Date().getFullYear();
@@ -20,26 +21,119 @@
   };
 
   const copyLink = async () => {
-    try { await navigator.clipboard.writeText(url); showToast("Link copiado!"); }
-    catch { showToast("Não foi possível copiar o link"); }
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const input = document.createElement("textarea");
+        input.value = url;
+        input.setAttribute("readonly", "");
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        input.remove();
+      }
+      showToast("Link copiado!");
+    } catch {
+      showToast("Não foi possível copiar o link");
+    }
   };
 
-  // Compartilhar nativo (mobile) → copiar link (desktop)
+  const track = (eventName, data) => {
+    if (typeof window.va === "function") {
+      window.va("event", { name: eventName, data });
+    }
+  };
+
+  // ── Modal de compartilhamento ──
   const shareBtn = document.getElementById("share");
+  const backdrop = document.getElementById("share-backdrop");
+  const sheet = document.getElementById("share-sheet");
+  const closeBtn = document.getElementById("share-close");
+  let lastFocused = null;
+
+  const focusables = () =>
+    Array.from(sheet.querySelectorAll('a[href], button:not([disabled])'));
+
+  const openShare = () => {
+    lastFocused = document.activeElement;
+    backdrop.hidden = false;
+    sheet.hidden = false;
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+    track("share_open", {});
+  };
+
+  const closeShare = () => {
+    backdrop.hidden = true;
+    sheet.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+  };
+
   shareBtn.hidden = false; // só aparece com JS; página funciona 100% sem JS
-  shareBtn.addEventListener("click", async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: "Lyrify Music", text: "A trilha sonora do seu dia. 🎵 — Links oficiais:", url });
-      } catch (err) {
-        if (err?.name !== "AbortError") copyLink();
-      }
-    } else {
-      copyLink();
+  shareBtn.addEventListener("click", openShare);
+  closeBtn.addEventListener("click", closeShare);
+  backdrop.addEventListener("click", closeShare);
+
+  sheet.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeShare();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const items = focusables();
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
     }
   });
 
-  // Eventos de clique (cookieless). Requer Web Analytics habilitado no projeto.
+  // URLs de compartilhamento (codificadas no clique)
+  const enc = encodeURIComponent;
+  const shareUrls = {
+    x: `https://twitter.com/intent/tweet?url=${enc(url)}&text=${enc(shareText)}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`,
+    whatsapp: `https://api.whatsapp.com/send?text=${enc(`${shareText} ${url}`)}`,
+    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`,
+    telegram: `https://t.me/share/url?url=${enc(url)}&text=${enc(shareText)}`,
+    email: `mailto:?subject=${enc("Lyrify Music™")}&body=${enc(`${shareText}\n${url}`)}`,
+  };
+  Object.entries(shareUrls).forEach(([key, href]) => {
+    sheet.querySelector(`[data-share="${key}"]`)?.setAttribute("href", href);
+  });
+
+  sheet.querySelectorAll("[data-share]").forEach((target) => {
+    target.addEventListener("click", (event) => {
+      const name = target.getAttribute("data-share");
+      track("share", { target: name });
+      if (name === "copiar") {
+        event.preventDefault();
+        copyLink();
+      } else if (name === "tiktok") {
+        copyLink();
+      } else if (name === "mais") {
+        event.preventDefault();
+        if (navigator.share) {
+          navigator.share({ title: "Lyrify Music™", text: shareText, url }).catch((err) => {
+            if (err?.name !== "AbortError") copyLink();
+          });
+        } else {
+          copyLink();
+        }
+      }
+    });
+  });
+
+  // Eventos de clique nos links dos três destinos
   document.querySelectorAll(".profile-btn").forEach((link) => {
     link.addEventListener("click", () => {
       const href = link.getAttribute("href") || "";
@@ -48,9 +142,7 @@
         : href.includes("play.google.com")
           ? "app"
           : "youtube-music";
-      if (typeof window.va === "function") {
-        window.va("event", { name: "link_click", data: { target } });
-      }
+      track("link_click", { target });
     });
   });
 })();
