@@ -15,6 +15,9 @@
   --muted: #b7c4bb;
   --surface: rgb(255 255 255 / .06);
   --line: rgb(255 255 255 / .14);
+  --glass: var(--surface);
+  --glass-line: var(--line);
+  --mint: var(--lime);
   --ease: cubic-bezier(.22, .61, .36, 1);
   color-scheme: dark;
 }
