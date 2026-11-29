@@ -54,7 +54,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/outfit-latin.woff2" crossorigin />
   <link rel="dns-prefetch" href="//play.google.com" />
   <link rel="dns-prefetch" href="//music.youtube.com" />
-  <link rel="stylesheet" href="assets/css/style.css?v=44" />
+  <link rel="stylesheet" href="assets/css/style.css?v=45" />
 
   <!-- ── Dados estruturados ── -->
   <script type="application/ld+json">
@@ -130,6 +130,7 @@
 
     <div class="avatar-frame" style="--i:1">
       <span class="avatar-glow" aria-hidden="true"></span>
+      <span class="avatar-ring" aria-hidden="true"></span>
       <img class="avatar" src="assets/images/avatar-lyrify.jpg"
            alt="Logo do Lyrify Music"
            width="88" height="88"
@@ -139,7 +140,10 @@
     <header class="identity" style="--i:2">
       <h1>Lyrify Music™</h1>
       <p class="handle">@lyrifyofc</p>
-      <p class="bio">A trilha sonora do seu dia. 🎵<br />Descubra músicas, letras e muito mais.<br />↓ Baixe o app gratuitamente.</p>
+      <p class="bio">
+        <span class="bio-lead">A trilha sonora do seu dia. 🎵</span>
+        <span class="bio-sub">Descubra músicas, letras e muito mais.<br />↓ Baixe o app gratuitamente.</span>
+      </p>
     </header>
 
     <nav class="actions" aria-label="Links oficiais do Lyrify Music">
@@ -213,6 +217,7 @@
     </nav>
 
     <footer class="footer" style="--i:7">
+      <span class="footer-divider" aria-hidden="true"><i></i>✦<i></i></span>
       <small>© <span id="year">2026</span> Lyrify Music</small>
       <a class="pill" href="https://blioo.vercel.app" target="_blank" rel="noopener noreferrer"
          aria-label="Feito com Blioo (abre em nova aba)">
@@ -336,6 +341,6 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script src="assets/js/app.js?v=44" defer></script>
+  <script src="assets/js/app.js?v=45" defer></script>
 </body>
 </html>
