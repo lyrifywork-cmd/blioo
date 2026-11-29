@@ -66,8 +66,10 @@ Não precisa duplicar HTML/CSS/JS.
 ## URLs
 - Perfil: `/@lyrify` ou `/?u=lyrify`
 - App: https://play.google.com/store/apps/details?id=com.lyrify.music
+- App (Google Play): https://play.google.com/store/apps/details?id=com.lyrify.music
 - Instagram: https://www.instagram.com/lyrifyofc/
 - YouTube Music (playlists do canal): https://music.youtube.com/@lyrifyofc/playlists
+- TikTok: https://www.tiktok.com/@lyrifyofc
 
 ## Design atual (v19 — Noite acetinado / Linktree premium)
 - Estrutura clássica de link-in-bio: avatar circular centralizado, nome, @handle, bio e pilha de botões largos.

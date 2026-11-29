@@ -8,20 +8,20 @@
   "footer": "© 2026 Lyrify Music",
   "links": [
     {
-      "id": "instagram",
-      "label": "Seguir no Instagram",
-      "subtitle": "@lyrifyofc",
-      "url": "https://www.instagram.com/lyrifyofc/",
-      "icon": "instagram",
-      "variant": "primary",
-      "enabled": true
-    },
-    {
       "id": "app",
       "label": "Baixar o App Lyrify Music",
       "subtitle": "Google Play",
       "url": "https://play.google.com/store/apps/details?id=com.lyrify.music",
       "icon": "play",
+      "variant": "primary",
+      "enabled": true
+    },
+    {
+      "id": "instagram",
+      "label": "Seguir no Instagram",
+      "subtitle": "@lyrifyofc",
+      "url": "https://www.instagram.com/lyrifyofc/",
+      "icon": "instagram",
       "variant": "glass",
       "enabled": true
     },
@@ -30,6 +30,15 @@
       "label": "YouTube Music",
       "subtitle": "Playlists do canal",
       "url": "https://music.youtube.com/@lyrifyofc/playlists",
+      "icon": "music",
+      "variant": "glass",
+      "enabled": true
+    },
+    {
+      "id": "tiktok",
+      "label": "TikTok",
+      "subtitle": "@lyrifyofc",
+      "url": "https://www.tiktok.com/@lyrifyofc",
       "icon": "music",
       "variant": "glass",
       "enabled": true
