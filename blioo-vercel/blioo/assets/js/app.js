@@ -50,6 +50,9 @@
 
   // ── Modal de compartilhamento ──
   const shareBtn = document.getElementById("share");
+  const compactHeader = document.getElementById("compact-header");
+  const compactShare = document.getElementById("share-compact");
+  const topbar = document.querySelector(".topbar");
   const backdrop = document.getElementById("share-backdrop");
   const sheet = document.getElementById("share-sheet");
   const closeBtn = document.getElementById("share-close");
@@ -67,6 +70,15 @@
   const focusables = () =>
     Array.from(sheet.querySelectorAll('a[href], button:not([disabled])'));
 
+  function syncCompact() {
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
+    const scrolled = y > 24 && sheet.hidden;
+    compactHeader.classList.toggle("visible", scrolled);
+    compactHeader.toggleAttribute("inert", !scrolled);
+    compactHeader.setAttribute("aria-hidden", scrolled ? "false" : "true");
+    topbar.classList.toggle("is-hidden", scrolled);
+  }
+
   const openShare = () => {
     lastFocused = document.activeElement;
     backdrop.hidden = false;
@@ -75,6 +87,7 @@
     closeBtn.focus();
     pageRoot.inert = true;
     pageRoot.setAttribute("aria-hidden", "true");
+    syncCompact();
     updateGridHint();
     track("share_open", {});
   };
@@ -86,6 +99,7 @@
     document.body.style.overflow = "";
     pageRoot.removeAttribute("aria-hidden");
     pageRoot.inert = false;
+    syncCompact();
     const target =
       lastFocused && lastFocused !== document.body && lastFocused.isConnected
         ? lastFocused
@@ -97,6 +111,9 @@
   shareBtn.addEventListener("click", openShare);
   closeBtn.addEventListener("click", closeShare);
   backdrop.addEventListener("click", closeShare);
+  compactShare.addEventListener("click", openShare);
+  window.addEventListener("scroll", syncCompact, { passive: true });
+  syncCompact();
 
   grid?.addEventListener("scroll", updateGridHint);
 

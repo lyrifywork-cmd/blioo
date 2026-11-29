@@ -232,6 +232,39 @@ body {
 .toast.show { opacity: 1; translate: -50% 0; scale: 1; }
 .toast svg { width: 16px; height: 16px; flex: none; color: var(--lime); }
 
+/* ── Cabeçalho compacto (somente quando a página rola) ── */
+.compact-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px max(20px, env(safe-area-inset-right)) 8px max(20px, env(safe-area-inset-left));
+  background: rgb(11 13 12 / .88);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  transform: translateY(-110%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .25s var(--ease), opacity .25s var(--ease);
+}
+.compact-header.visible { transform: none; opacity: 1; pointer-events: auto; }
+.compact-header img {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--glass-line);
+  object-fit: cover;
+}
+.compact-header span { font-size: .875rem; font-weight: 800; letter-spacing: -.02em; }
+.compact-header .share { margin-left: auto; }
+.topbar.is-hidden { opacity: 0; pointer-events: none; }
+
 /* ── Modal de compartilhamento ── */
 .share-backdrop {
   position: fixed;
