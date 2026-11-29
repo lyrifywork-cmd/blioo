@@ -178,7 +178,7 @@
     });
   });
 
-  // Eventos de clique nos links dos três destinos
+  // Eventos de clique nos quatro links
   document.querySelectorAll(".profile-btn").forEach((link) => {
     link.addEventListener("click", () => {
       const href = link.getAttribute("href") || "";
@@ -186,8 +186,53 @@
         ? "instagram"
         : href.includes("play.google.com")
           ? "app"
-          : "youtube-music";
+          : href.includes("tiktok.com")
+            ? "tiktok"
+            : "youtube-music";
       track("link_click", { target });
     });
   });
+
+  // ── PWA: registro, atualização e estado de rede ──
+  const banner = document.getElementById("update-banner");
+  const updateNow = document.getElementById("update-now");
+  const updateDismiss = document.getElementById("update-dismiss");
+  let waitingWorker = null;
+
+  const showUpdate = (registration) => {
+    if (!registration.waiting || !banner) return;
+    waitingWorker = registration.waiting;
+    banner.hidden = false;
+  };
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker
+      .register("/sw.js")
+      .then((registration) => {
+        showUpdate(registration);
+        registration.addEventListener("updatefound", () => {
+          const installing = registration.installing;
+          if (!installing) return;
+          installing.addEventListener("statechange", () => {
+            if (installing.state === "installed" && navigator.serviceWorker.controller) {
+              showUpdate(registration);
+            }
+          });
+        });
+        window.setInterval(() => registration.update().catch(() => {}), 60 * 60 * 1000);
+      })
+      .catch(() => {});
+    navigator.serviceWorker.addEventListener("controllerchange", () => window.location.reload());
+  }
+
+  updateNow?.addEventListener("click", () => {
+    waitingWorker?.postMessage({ type: "SKIP_WAITING" });
+    if (banner) banner.hidden = true;
+  });
+  updateDismiss?.addEventListener("click", () => {
+    if (banner) banner.hidden = true;
+  });
+
+  window.addEventListener("offline", () => showToast("Modo offline — página salva disponível"));
+  window.addEventListener("online", () => showToast("Você está online novamente"));
 })();
