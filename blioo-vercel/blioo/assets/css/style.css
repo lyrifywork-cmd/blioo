@@ -44,7 +44,11 @@ body {
     max(20px, env(safe-area-inset-right))
     max(24px, env(safe-area-inset-bottom))
     max(20px, env(safe-area-inset-left));
-  background: radial-gradient(70% 45% at 50% 0%, var(--haze) 0%, var(--satin) 62%, var(--night) 100%);
+  background:
+    radial-gradient(60vmax 60vmax at -12% -22%, rgb(199 242 107 / .12), transparent 70%),
+    radial-gradient(55vmax 55vmax at 112% 112%, rgb(127 227 194 / .10), transparent 70%),
+    radial-gradient(40vmax 40vmax at 50% 42%, rgb(36 48 42 / .55), transparent 72%),
+    radial-gradient(70% 45% at 50% 0%, var(--haze) 0%, var(--satin) 62%, var(--night) 100%);
   color: var(--text);
   font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 1rem;
@@ -96,35 +100,6 @@ body {
   overflow: hidden;
   pointer-events: none;
 }
-.ambient__glow {
-  position: absolute;
-  width: 60vmax;
-  height: 60vmax;
-  border-radius: 50%;
-  opacity: .28;
-  animation: drift 26s ease-in-out infinite alternate;
-}
-.ambient__glow--1 {
-  top: -32vmax;
-  left: -18vmax;
-  background: radial-gradient(circle, rgb(199 242 107 / .55), transparent 68%);
-}
-.ambient__glow--2 {
-  right: -28vmax;
-  bottom: -26vmax;
-  background: radial-gradient(circle, rgb(127 227 194 / .42), transparent 68%);
-  animation-delay: -9s;
-  animation-duration: 32s;
-}
-.ambient__glow--3 {
-  top: 38%;
-  left: 38%;
-  width: 40vmax;
-  height: 40vmax;
-  background: radial-gradient(circle, rgb(36 48 42 / .85), transparent 70%);
-  animation-delay: -17s;
-  animation-duration: 38s;
-}
 .ambient__grain {
   position: absolute;
   inset: 0;
@@ -135,23 +110,17 @@ body {
   position: absolute;
   left: var(--hx, 50%);
   top: var(--hy, 50%);
-  width: 36vmax;
-  height: 36vmax;
+  width: 24vmax;
+  height: 24vmax;
   translate: -50% -50%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(199 242 107 / .14), transparent 65%);
-  filter: blur(24px);
+  background: radial-gradient(circle, rgb(199 242 107 / .16), transparent 65%);
   opacity: 0;
   pointer-events: none;
 }
 @media (hover: hover) and (pointer: fine) {
   .cursor-halo { opacity: .9; }
 }
-@keyframes drift {
-  from { transform: translate3d(-3%, -2%, 0) scale(1); }
-  to   { transform: translate3d(4%, 3%, 0) scale(1.12); }
-}
-
 .stack { position: relative; z-index: 1; width: min(420px, 100%); }
 
 /* ── Topo ── */
@@ -705,9 +674,7 @@ body.presenting .update-banner { display: none !important; }
   align-items: center;
   gap: 10px;
   padding: 8px max(20px, env(safe-area-inset-right)) 8px max(20px, env(safe-area-inset-left));
-  background: rgb(11 13 12 / .88);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: rgb(11 13 12 / .97);
   border-bottom: 1px solid var(--line);
   box-shadow: 0 8px 24px rgb(0 0 0 / .28);
   transform: translateY(-110%);
@@ -736,9 +703,7 @@ body.presenting .update-banner { display: none !important; }
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgb(11 13 12 / .88);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  background: rgb(11 13 12 / .97);
   animation: fadeIn .2s var(--ease) both;
 }
 .qr-card {
